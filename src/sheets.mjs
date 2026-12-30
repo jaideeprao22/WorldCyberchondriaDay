@@ -35,18 +35,32 @@ const care = `<div class="sheet-care"><strong>Some symptoms need care today.</st
 const end = `<div class="sheet-care"><strong>Severe symptoms need care at once, without any pause.</strong>
   For chest pain, trouble breathing, sudden weakness on one side of the body, heavy bleeding or fainting, call emergency services (112 in India).</div>`
 const example = '“I have a headache, and a website says it could be a brain tumour.”'
-const computer = `<svg class="paper-pc" viewBox="0 0 108 103" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="4">
-  <path d="M15 4H82V9H87V74H15Z M87 9L99 21V65L87 74 M28 74V81H75V74 M19 81H86L97 94V99H7V94Z"/>
-  <rect x="24" y="13" width="54" height="41" rx="6"/>
-  <path d="M25 64H39 M50 64H77 M25 90H71 M76 90H81"/>
-  <path stroke="none" fill="var(--print-red)" d="M36 24h4v-4h8v4h6v-4h8v4h4v10h-4v4h-4v4h-4v4h-6v-4h-4v-4h-4v-4h-4Z"/>
+// The final paper bird rendered as fine lines for black-and-white printers.
+const bird = `<svg class="paper-bird" viewBox="0 0 150 165" aria-hidden="true" fill="none" stroke-linejoin="round">
+  <g stroke="#af7024">
+    <ellipse cx="76" cy="81" rx="57" ry="61" stroke-dasharray="1 3"/>
+    <path d="M5 149C21 115 96 111 129 70C172 18 50 52 20 97C-11 143 114 97 144 37" stroke-width="1.4"/>
+  </g>
+  <g stroke="#12444e" stroke-width="1.8" fill="white">
+    <path d="M65 99 98 8 93 85 80 117Z"/>
+    <path d="M67 94 53 130 26 150 39 113 5 120 53 84Z"/>
+    <path d="M69 95 83 109 122 44 147 56 126 59 103 111 80 117Z"/>
+    <path d="M9 14 93 80 80 117 58 92Z"/>
+    <path d="M53 130 65 93 80 117Z"/>
+    <path d="M80 117 9 14 72 76Z" fill="#e6f1f0"/>
+    <path d="M83 109 126 59 103 111 80 117Z" fill="#d1e4e3"/>
+    <path d="M26 150 65 93 39 113Z"/>
+    <path d="M122 44 126 59 M98 8 84 73" fill="none"/>
+  </g>
+  <path d="M5 149C21 115 96 111 129 70" stroke="#b27626" stroke-width="2"/>
+  <circle cx="71" cy="107" r="3.7" fill="#ae6412"/>
 </svg>`
 
 const college = `
   <div class="sheet-bar"><span>${mark} 31 December</span><span>Every year</span></div>
   <div class="poster-type">
     <h3>World<br>Cyberchondria<br>Day<span>.</span></h3>
-    ${computer}
+    ${bird}
   </div>
   <p class="poster-line">Search for health, <em>leave the fear.</em></p>
   <p class="print-meaning">Cyberchondria is searching online about health again and again, in a way that leaves you more worried.</p>

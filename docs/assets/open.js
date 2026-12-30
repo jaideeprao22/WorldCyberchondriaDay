@@ -63,9 +63,12 @@
       if (target) target.scrollIntoView({ behavior: 'instant' })
     }
     if ('serviceWorker' in navigator && window.isSecureContext && location.protocol !== 'file:') {
-      navigator.serviceWorker.register(worker).catch(() => {
+      // Give the current page priority over preparing the other routes.
+      const prepareOffline = () => navigator.serviceWorker.register(worker).catch(() => {
         // All activities still run on the current page with no connection.
       })
+      if (document.readyState === 'complete') prepareOffline()
+      else window.addEventListener('load', prepareOffline, { once: true })
     }
   }
 

@@ -1,7 +1,9 @@
-// The QR code is drawn at build time. The published site requires no runtime.
+// The QR code and React markup are created at build time. Hosting is static.
 import { readFileSync, writeFileSync, existsSync, mkdirSync, cpSync, readdirSync } from 'node:fs'
 import { createHash } from 'node:crypto'
 import { fileURLToPath } from 'node:url'
+import { build } from 'vite'
+import tailwindcss from '@tailwindcss/vite'
 import { layout } from './src/layout.mjs'
 import { icon } from './src/icons.mjs'
 import { sheets, choices, qrCode } from './src/sheets.mjs'
@@ -15,6 +17,23 @@ if (site.protocol !== 'https:' || site.search || site.hash || site.username || s
 const preview = process.argv.includes('--preview')
 const out = preview ? '.preview' : 'docs'
 mkdirSync(out, { recursive: true })
+// Pre-render React at build time. Ship just the small motion controller.
+await build({
+  configFile: false,
+  logLevel: 'warn',
+  publicDir: false,
+  plugins: [tailwindcss()],
+  build: {
+    outDir: 'docs/assets',
+    emptyOutDir: false,
+    target: 'es2020',
+    cssCodeSplit: false,
+    rollupOptions: {
+      input: 'src/flow.ts',
+      output: { format: 'iife', entryFileNames: 'home.js', assetFileNames: 'home[extname]' }
+    }
+  }
+})
 if (preview) cpSync('docs/assets', out + '/assets', { recursive: true })
 
 const pages = [
@@ -33,8 +52,8 @@ const manifest = []
 for (const page of pages) {
   const root = page.path ? '../' : './'
   const has = ext => existsSync('docs/assets/' + page.key + '.' + ext)
-  const content = readFileSync(`src/${page.key}.html`, 'utf8')
-  const html = layout({ page, pages, root, site, content, preview, has })
+  const content = readFileSync(page.path ? `src/${page.key}.html` : 'src/references.html', 'utf8')
+  const html = layout({ page, root, site, content, preview, has })
     .replace('{{sheetChoices}}', choices)
     .replace('{{sheets}}', sheets)
     .replaceAll(/{{icon:(\w+)}}/g, (_, name) => icon(name))

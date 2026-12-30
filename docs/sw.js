@@ -1,16 +1,26 @@
-// Cache only immutable public resources and clean, query-free site routes.
-const VERSION = "3171cee430ce6e33"
+// Cache only public resources and clean, query-free site routes.
+const VERSION = "08a51ac3b7ab6f8d"
 const FILES = [
   "",
+  "assets/art/flight-sm.webp",
+  "assets/art/flight.webp",
+  "assets/art/learn-sm.webp",
+  "assets/art/learn.webp",
+  "assets/art/loop-sm.webp",
+  "assets/art/loop.webp",
+  "assets/art/note-sm.webp",
+  "assets/art/note.webp",
+  "assets/art/shared-sm.webp",
+  "assets/art/shared.webp",
+  "assets/art/thought-sm.webp",
+  "assets/art/thought.webp",
   "assets/class.css",
   "assets/class.js",
   "assets/fonts/dm-sans.woff2",
+  "assets/fonts/inter.woff2",
   "assets/fonts/newsreader-italic.woff2",
   "assets/fonts/newsreader.woff2",
   "assets/fonts/plex-mono.woff2",
-  "assets/heart-1254.webp",
-  "assets/heart-480.webp",
-  "assets/heart-800.webp",
   "assets/home.css",
   "assets/home.js",
   "assets/mark.svg",
@@ -33,12 +43,17 @@ const scope = self.registration.scope
 const prefix = 'wcd-' + scope + '-'
 const nameOfCache = prefix + VERSION
 const publicFiles = new Set(FILES.map(path => new URL(path, scope).href))
+// One image per scene is enough for the offline edition. Do not make phones
+// download an extra set of wide images just to prepare the offline cache.
+const offlineCopy = url => /\/art\/[^/]+\.webp$/.test(url) && !url.endsWith('-sm.webp')
+  ? url.replace(/\.webp$/, '-sm.webp') : url
+const essentials = [...publicFiles].filter(url => offlineCopy(url) === url)
 
 self.addEventListener('install', event => {
   event.waitUntil((async () => {
     const cache = await caches.open(nameOfCache)
-    await cache.addAll([...publicFiles].map(url => new Request(url, {
-      cache: 'reload', credentials: 'omit', referrerPolicy: 'no-referrer'
+    await cache.addAll(essentials.map(url => new Request(url, {
+      cache: 'no-cache', credentials: 'omit', referrerPolicy: 'no-referrer'
     })))
     await self.skipWaiting()
   })())
@@ -65,9 +80,9 @@ self.addEventListener('fetch', event => {
     try {
       const response = await fetch(event.request)
       if (response.ok || response.redirected) return response
-      return await caches.match(url.href, { cacheName: nameOfCache }) || response
+      return await caches.match(offlineCopy(url.href), { cacheName: nameOfCache }) || response
     } catch {
-      const saved = await caches.match(url.href, { cacheName: nameOfCache })
+      const saved = await caches.match(offlineCopy(url.href), { cacheName: nameOfCache })
       return saved || Response.error()
     }
   })())

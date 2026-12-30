@@ -34,9 +34,3 @@ export function icon(name) {
   if (!lines[name]) throw new Error('Unknown icon ' + name)
   return `<svg aria-hidden="true" class="icon i-${name}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round">${lines[name]}</svg>`
 }
-
-// A pixel globe for the wordmark, with a heart cut into its centre.
-export const globe = `<svg class="globe" viewBox="0 0 36 34" aria-hidden="true" fill="currentColor">
-  <path d="M12 1h12v2h4v2h3v3h2v4h2v10h-2v4h-2v3h-3v2h-4v2H12v-2H8v-2H5v-3H3v-4H1V12h2V8h2V5h3V3h4Z"/>
-  <path class="cutout" d="M10 11h6v2h4v-2h6v2h2v5h-2v2h-2v2h-2v2h-2v2h-4v-2h-2v-2h-2v-2h-2v-2H8v-5h2Z"/>
-</svg>`

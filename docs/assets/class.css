@@ -1,5 +1,5 @@
-.classroom { background: var(--paper); color: var(--ink) }
-.lesson { min-height: 73svh; display: flex; flex-direction: column }
+.classroom { color: var(--ink) }
+.lesson { container: lesson / inline-size; min-height: 73svh; display: flex; flex-direction: column }
 .class-toolbar, .view-options, #controls, #timer-controls {
   display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
   gap: .6rem 1.45rem;
@@ -16,7 +16,10 @@
 .prep-title .eyeline { color: var(--rust) }
 .prep-title .tool-title { line-height: 1.03; max-width: 9ch; font-size: clamp(3.5rem, 6.5vw, 6.8rem) }
 .prep-title .standfirst { max-width: 30ch }
-.prep-steps { font-size: clamp(1.08rem, 1.36vw, 1.32rem); line-height: 1.5 }
+.prep-steps {
+  padding: clamp(1.5rem, 3.15vw, 3.8rem); background: #0b242dbf; color: #eff5f7;
+  border-radius: 1.35rem; border: 1px solid var(--rule); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
+  font-size: clamp(1.08rem, 1.36vw, 1.32rem); line-height: 1.5 }
 .prep-steps h2 { font-size: 1.47em; letter-spacing: -.04em; margin-bottom: .46em }
 .prep-steps h2:not(:first-child) { margin-top: 1.26em }
 .timing {
@@ -27,6 +30,7 @@
 .timing span { color: var(--rust); font: 500 .8em/1.45 var(--mono) }
 .prep-steps .actions { margin-top: 2rem }
 .classroom:is(:fullscreen, .maximised) {
+  background: var(--paper);
   padding-inline: env(safe-area-inset-left) env(safe-area-inset-right);
   height: 100dvh; width: 100%; overflow-y: auto; overscroll-behavior: contain;
 }
@@ -34,14 +38,15 @@
 body.large-class { overflow: hidden }
 :is(.presenting, .large-class) :is(.site-header, .footer, .skip) { display: none }
 .presenting .classroom {
-  background: var(--ink); color: var(--sheet); --rule: #fff6ea50;
-  --hot: #ff9368;
+  background: radial-gradient(ellipse at 78% 46%,#12313b, #031117 70%); color: var(--ink);
+  --rule: #f4fdff4d;
+  --hot: var(--accent);
 }
-.presenting .lesson, .classroom:is(:fullscreen, .maximised) .lesson { min-height: 100svh; min-height: 100dvh; width: calc(100% - 2 * var(--edge)) }
+.presenting .lesson, .classroom:is(:fullscreen, .maximised) .lesson { container: lesson / inline-size; min-height: 100svh; min-height: 100dvh; width: calc(100% - 2 * var(--edge)) }
 .presenting :focus-visible { outline-color: #98d3ff }
 .presenting .eyeline > .icon { color: currentColor }
 .presenting .eyeline { font-size: clamp(.95rem, 1.42vw, 2rem); color: var(--hot) }
-.presenting .outline:not(:disabled):hover { border-color: var(--sheet); color: var(--ink); background: var(--sheet) }
+.presenting .outline:not(:disabled):hover { border-color: var(--ink); color: var(--sheet); background: var(--ink) }
 .slide {
   flex: 1; display: flex; flex-direction: column; align-items: flex-start; justify-content: center;
   padding-block: clamp(2.2rem, 5vh, 6rem); gap: clamp(1.65rem, 4vh, 4.5rem);
@@ -50,7 +55,7 @@ body.large-class { overflow: hidden }
   font-size: clamp(2.2rem, min(5.9vw, 10vh), 8rem);
   line-height: 1.07; letter-spacing: -.05em; text-wrap: balance;
 }
-#example > p { font-size: clamp(1.15rem, 2.15vw, 3rem); color: var(--paper); line-height: 1.4 }
+#example > p { font-size: clamp(1.15rem, 2.15vw, 3rem); color: var(--sub); line-height: 1.4 }
 .timed {
   display: grid; align-items: center; align-content: center; grid-template-columns: minmax(0, 1.18fr) minmax(0, 1fr);
   gap: clamp(2.2rem, 7vh, 5rem) 6%;
@@ -60,22 +65,22 @@ body.large-class { overflow: hidden }
   font-size: clamp(1.6rem, min(3.32vw, 6.7vh), 5.2rem); line-height: 1.22;
   letter-spacing: -.032em; text-wrap: pretty;
 }
-.clock-box { text-align: center; color: var(--hot); min-width: 0 }
+.clock-box { font-variant-numeric: tabular-nums; text-align: center; color: var(--hot); min-width: 0 }
 #time { font: 500 min(15.3vw, 31vh)/1 var(--mono); letter-spacing: -.025em; padding-right: .025em }
-#progress { display: block; margin: 1.65rem auto .95rem; border-radius: 1rem; height: .55rem; width: 90%; border: 0; color: var(--hot); background: #554a41; appearance: none; overflow: hidden }
-#progress::-webkit-progress-bar { background-color: #554a41 }
+#progress { display: block; margin: 1.65rem auto .95rem; border-radius: 1rem; height: .55rem; width: 90%; border: 0; color: var(--hot); background: #304951; appearance: none; overflow: hidden }
+#progress::-webkit-progress-bar { background-color: #304951 }
 #progress::-webkit-progress-value { background-color: var(--hot) }
 #progress::-moz-progress-bar { background-color: var(--hot) }
-#timer-status { font-size: clamp(1.12rem, 1.75vw, 2.6rem); color: var(--sheet); font-weight: 540 }
+#timer-status { font-size: clamp(1.12rem, 1.75vw, 2.6rem); color: var(--ink); font-weight: 540 }
 #example-copy {
-  grid-column: 1 / -1; font: italic 400 clamp(1.45rem, 2.6vw, 4rem)/1.2 var(--serif);
-  letter-spacing: -.02em; color: #f1dac7;
+  grid-column: 1 / -1; font: 400 clamp(1.45rem, 2.5vw, 4rem)/1.2 var(--sans);
+  letter-spacing: -.02em; color: #e3edf1;
 }
 #controls { padding-block: clamp(1.2rem, 3.3vh, 3.7rem); border-top: 1px solid var(--rule) }
 #timer-controls { gap: .75rem }
 #controls button { font-size: clamp(1rem, 1.5vw, 1.8rem) }
 #mode-status:not(:empty) { padding-block: .6rem; text-align: center }
-@media (max-width: 52rem) {
+@container lesson (max-width: 47rem) {
   #teacher { grid-template-columns: 100%; gap: 2.5rem }
   .prep-title .tool-title { font-size: clamp(2.9rem, 10vw, 4.25rem); max-width: none }
   .prep-title .standfirst { max-width: 40ch }
@@ -87,7 +92,7 @@ body.large-class { overflow: hidden }
   #controls, #timer-controls { gap: .7rem }
   #controls button { padding-inline: 1em; gap: .45em }
 }
-@media (max-width: 39rem) {
+@container lesson (max-width: 35rem) {
   .class-toolbar { gap: .3rem 1.5rem; padding-block: .7rem }
   .view-options { flex-basis: 100%; gap: .25rem 1.15rem }
   .class-toolbar .clean { font-size: .96rem }
@@ -101,6 +106,14 @@ body.large-class { overflow: hidden }
   #controls button { padding: .72em .85em; min-height: 3.05rem }
   #instruction, .emergency { font-size: clamp(1.35rem, 5.5vw, 2rem) }
   #example-copy { font-size: 1.38rem }
+}
+@container lesson (max-width: 19rem) {
+  .prep-title .tool-title { font-size: 1.85rem }
+  .prep-steps { padding: .8rem }
+  .prep-steps .btn { padding-inline: .68em; font-size: .91rem }
+  .timing, #timer-controls { flex-direction: column; align-items: stretch }
+  #stage-title { font-size: min(23vw, 2.8rem) }
+  #example blockquote, .warning { font-size: min(15vw, 1.9rem) }
 }
 @media (max-height: 35rem) and (min-width: 52.01rem) {
   .class-toolbar, #controls { padding-block: .5rem }

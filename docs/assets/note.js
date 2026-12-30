@@ -17,6 +17,28 @@ document.addEventListener('site-open', () => {
   const status = byId('status')
   let index = -1
 
+  // Keep the emergency shortcut handy without covering enlarged text or the
+  // onscreen keyboard. At larger text sizes the tools scroll with the page.
+  const main = byId('main')
+  const header = document.querySelector('.site-header')
+  const tools = main.querySelector('.note-tools')
+  function fitTools() {
+    const bar = header.offsetHeight
+    const height = tools.offsetHeight
+    const available = window.visualViewport?.height || window.innerHeight
+    main.classList.toggle('pin', height + bar <= available * .32)
+    main.style.setProperty('--mast-height', bar + 'px')
+    main.style.setProperty('--toolbar-height', height + 'px')
+  }
+  fitTools()
+  if ('ResizeObserver' in window) {
+    const observer = new ResizeObserver(fitTools)
+    observer.observe(header)
+    observer.observe(tools)
+  }
+  window.addEventListener('resize', fitTools)
+  window.visualViewport?.addEventListener('resize', fitTools)
+
   function activate(section) {
     for (const panel of [safety, question, complete]) panel.hidden = panel !== section
     byId('note-actions').hidden = section !== complete
@@ -47,8 +69,19 @@ document.addEventListener('site-open', () => {
     input.value = draft[index]
     byId('next').querySelector('span').textContent = index === questions.length - 1 ? 'See my note' : 'Next'
     counter()
-    input.focus()
-    input.setSelectionRange(input.value.length, input.value.length)
+    const top = header.offsetHeight + (main.classList.contains('pin') ? tools.offsetHeight : 0)
+    const heading = byId('question-title')
+    const room = (window.visualViewport?.height || window.innerHeight) - top
+    if (input.getBoundingClientRect().bottom - heading.getBoundingClientRect().top > room - 50) {
+      heading.focus({ preventScroll: true })
+      heading.scrollIntoView({ block: 'start' })
+    } else {
+      input.focus()
+      input.setSelectionRange(input.value.length, input.value.length)
+      if (heading.getBoundingClientRect().top < top) {
+        window.scrollBy(0, heading.getBoundingClientRect().top - top - 16)
+      }
+    }
   }
 
   function response(i) {

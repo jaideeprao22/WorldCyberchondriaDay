@@ -9,14 +9,8 @@
 
   <div class="notebook">
     <div class="note-title">
-      <svg aria-hidden="true" viewBox="0 0 90 80" class="pixel-note">
-        <path fill="var(--sheet)" d="M6 4h45l12 12v58H6z"/>
-        <path fill="currentColor" fill-rule="evenodd" d="M4 2h49v5h5v5h5v5h3v59H4zM9 7v64h52V22H46V7zm42 2v8h8v-3h-4V9z"/>
-        <path fill="currentColor" d="M17 27h24v4H17zm0 11h30v4H17zm0 11h17v4H17z"/>
-        <path fill="var(--accent)" d="M36 61V49h5v-5h5v-5h5v-5h5v-5h5v-5h5v-5h5v-5h6v5h5v5h5v5h-5v5h-5v5h-5v5h-5v5h-5v5h-5v5h-5v4H36z"/>
-        <path fill="currentColor" d="M36 55h8v8h-8zm31-35h5v5h-5zm5 5h5v5h-5zm5 5h5v5h-5z"/>
-      </svg>
-      <h1 class="tool-title">My note for <em>the doctor.</em></h1>
+      <div class="eyeline">{{icon:pencil}} Five questions</div>
+      <h1 class="tool-title">My note for <em>the doctor<span class="stop">.</span></em></h1>
       <p id="note-intro">Write down one health worry and the question you want to ask a doctor or health worker.</p>
       <p class="small-note">Your draft is cleared when you leave or reload this page.</p>
     </div>
@@ -35,7 +29,7 @@
       <section id="question" hidden aria-labelledby="question-title">
         <p class="eyeline" id="step-label"></p>
         <div class="step-track" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
-        <h2 id="question-title"><label for="answer" id="prompt"></label></h2>
+        <h2 id="question-title" tabindex="-1"><label for="answer" id="prompt"></label></h2>
         <p id="hint"></p>
         <textarea id="answer" rows="4" dir="auto" autocomplete="off" autocorrect="off" spellcheck="false" data-gramm="false" data-gramm_editor="false" data-enable-grammarly="false" aria-describedby="step-label hint count"></textarea>
         <div class="entry-meta">
