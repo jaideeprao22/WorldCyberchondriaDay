@@ -1,0 +1,80 @@
+.band {
+  background-color: var(--sheet);
+  padding-block: clamp(3.5rem, 7.5vw, 8.5rem);
+}
+.band.soft { background: var(--paper) }
+.band h2 { font-size: clamp(2.5rem, 4.55vw, 4.85rem); line-height: 1.03; font-weight: 560 }
+.band h2 em { letter-spacing: -.055em }
+.band .eyeline { margin-bottom: clamp(1.4rem, 2.4vw, 2.75rem); color: var(--rust) }
+.band .eyeline::before {
+  content: ""; display: block; width: .7em; height: .7em; background: var(--accent); flex: none;
+}
+.split { display: grid; grid-template-columns: minmax(0, .95fr) minmax(0, 1.1fr); gap: 7% }
+.statement, .founder { color: var(--paper); background: var(--ink); --rule: #fff5e447 }
+.statement .eyeline, .founder .eyeline { color: #ff946f }
+.statement h2 {
+  max-width: 31ch; text-wrap: pretty; font-size: clamp(2.25rem, 4.25vw, 4.15rem);
+  letter-spacing: -.048em; line-height: 1.13; font-weight: 480;
+}
+.statement h2 em { color: #ff996f; letter-spacing: -.035em }
+.statement .actions { margin-block-start: 2.4rem }
+.band .care { margin-block-start: clamp(2.5rem, 4.5vw, 5rem); padding-bottom: 0; border-bottom: 0 }
+.band .care span { max-width: 90ch }
+.statement .care > .icon { color: #ff996f }
+.statement :focus-visible, .founder :focus-visible { outline-color: #96cdff }
+.prose .lead { font-size: 1.4em; line-height: 1.35; color: var(--ink); letter-spacing: -.03em }
+.aside-note, .declaration { margin-top: 1.35rem; font-size: 1rem; color: var(--sub); max-width: 34ch; line-height: 1.5 }
+.aside-note small { display: block; font-size: .95em }
+.aside-note a { display: inline-flex; gap: .25em; align-items: center; margin: 0 1rem .75rem 0 }
+.columns {
+  display: grid; grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(1.6rem, 3.3vw, 4.2rem); margin-top: clamp(2.5rem, 4.4vw, 5rem);
+}
+.columns.pair { grid-template-columns: repeat(2, minmax(0, 1fr)) }
+.columns.trio { grid-template-columns: repeat(3, minmax(0, 1fr)) }
+.columns > div {
+  border-top: 1px solid var(--rule); padding-top: 1.3rem;
+  font-size: clamp(1.02rem, 1.23vw, 1.15rem); line-height: 1.53; color: #49433e;
+}
+.label { color: var(--rust); margin-bottom: 1.65rem }
+.columns h3 { color: var(--ink); margin-bottom: .55em; font-size: 1.55em; line-height: 1.14; letter-spacing: -.043em }
+.columns .text-link { margin-top: 1rem; color: var(--ink) }
+.followup { margin-top: 2.5rem; color: var(--sub) }
+.band h2 + .btn { margin-top: 2rem }
+.founder .prose { color: var(--paper) }
+.founder .prose strong { color: var(--sheet) }
+.founder .aside-note { color: var(--paper); margin-top: 2.5rem }
+.founder .prose a, .founder .declaration { color: #ffa584 }
+.founder .signature { font-size: .93em; border-top: 1px solid var(--rule); padding-top: 1.35em }
+.sources h2 { font-size: clamp(2.5rem, 3.3vw, 3.75rem) }
+.sources ol { color: #4c4640; padding-left: 1.55rem; line-height: 1.57 }
+.sources li { padding-left: .45rem }
+.sources li + li { margin-top: 1.25rem }
+.sources li::marker { color: var(--rust); font: 500 .91rem var(--mono) }
+.sources li:target { background: #ffe7d4; outline: .25rem solid #ffe7d4 }
+@media (max-width: 64rem) {
+  .columns { grid-template-columns: repeat(2, minmax(0, 1fr)) }
+  .split { gap: 5% }
+  .band h2 { font-size: clamp(2.2rem, 4.45vw, 3.45rem) }
+}
+@media (max-width: 47.5rem) {
+  .split, .columns, .columns.pair, .columns.trio { grid-template-columns: 100%; gap: 2rem }
+  .columns { margin-top: 2.25rem }
+  .label { margin-bottom: .9rem }
+  .band h2 { font-size: clamp(2rem, 9.5vw, 3.7rem) }
+  .band h2 + .btn { margin-top: 1.5rem }
+  .band .eyeline { margin-bottom: 1.25rem }
+  .founder .aside-note { margin-top: 1.5rem }
+  .aside-note a { margin-bottom: 0 }
+}
+@media print {
+  .band, .band * { background: white !important; color: black !important }
+  .hero { min-height: 0 }
+  .band { padding-block: 1rem }
+  .band h2 { font-size: 22pt }
+  .columns, .columns.pair, .columns.trio, .split { display: block; margin-top: .7em }
+  .columns > div, li, .band .care { break-inside: avoid }
+  .band h2, .columns .label { margin-block: .5em }
+  .band .care, .prose, .columns > div { font-size: 11pt }
+  .btn, .text-link { display: none }
+}

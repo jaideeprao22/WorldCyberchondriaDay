@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://jaideeprao22.github.io/WorldCyberchondriaDay/sitemap.xml
