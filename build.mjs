@@ -19,6 +19,7 @@ if (preview) cpSync('docs/assets', out + '/assets', { recursive: true })
 const pages = [
   ['home', 'World Cyberchondria Day', '31 December every year. Write down one health worry and take it to a doctor or health worker in the first week of January.'],
   ['note', 'My note for the doctor', 'Write one health worry and one question for a doctor or health worker. Your answers stay on this device.'],
+  ['class', 'Pause, Check, Ask', 'A five-minute, teacher-led class activity. Use one shared example and keep students’ health worries private.'],
   ['privacy', 'Privacy', 'How this site keeps your notes on your device.']
 ].map(([key, title, description]) => ({
   key, title, description, path: key === 'home' ? '' : key + '/'

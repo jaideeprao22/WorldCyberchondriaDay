@@ -1,0 +1,70 @@
+<main id="main" class="classroom" tabindex="-1">
+  <div class="lesson wrap">
+    <div class="class-toolbar">
+      <p id="teacher-tag" class="eyeline">{{icon:screen}} Teacher’s screen</p>
+      <button type="button" class="clean" id="to-teacher" hidden>{{icon:back}} Teacher’s screen</button>
+      <div class="view-options">
+        <button type="button" class="clean" id="sound" aria-pressed="true">{{icon:sound}}{{icon:mute}}<span>Sound on</span></button>
+        <button type="button" class="clean" id="expand" aria-pressed="false">{{icon:expand}}{{icon:collapse}}<span>Full screen</span></button>
+      </div>
+    </div>
+    <div id="teacher">
+      <div class="prep-title">
+        <p class="eyeline">5 minutes &nbsp; / &nbsp; One shared example</p>
+        <h1 class="tool-title" tabindex="-1">Pause, Check, <em>Ask.</em></h1>
+        <p class="standfirst">Help students find who wrote a health page and decide what to ask a doctor.</p>
+      </div>
+      <div class="prep-steps">
+        <h2>What you need</h2>
+        <p>Paper and a pen for each student, and one phone for every two students. Have one health page about headaches ready. For an offline class, bring a printed or saved copy.</p>
+        <h2>How to run it</h2>
+        <p>Read the example aloud. Select <strong>Next</strong> to move through the three steps. Start each timer when the class is ready. A soft sound marks the end of each step.</p>
+        <ol class="timing">
+          <li>Pause <span>1 minute</span></li>
+          <li>Check <span>2 minutes</span></li>
+          <li>Ask <span>2 minutes</span></li>
+        </ol>
+        <p>Use the same example throughout and <strong>never ask students to share their own health worries.</strong> Read the last screen aloud.</p>
+        <div class="actions">
+          <button type="button" id="begin" class="btn dark">Show the example {{icon:arrow}}</button>
+        </div>
+      </div>
+    </div>
+
+    <section class="slide" id="example" aria-labelledby="example-title" hidden>
+      <h1 id="example-title" class="eyeline" tabindex="-1">Example worry</h1>
+      <blockquote>“I have a headache, and a website says it could be a brain tumour.”</blockquote>
+      <p>Use this example only. Keep your own health worries private.</p>
+    </section>
+
+    <section class="slide timed" id="timed" aria-labelledby="stage-title" hidden>
+      <div class="stage-copy">
+        <p id="stage-count" class="eyeline"></p>
+        <h1 id="stage-title" tabindex="-1"></h1>
+        <p id="instruction"></p>
+      </div>
+      <div class="clock-box">
+        <div role="timer" aria-label="Time remaining" id="time" aria-live="off"></div>
+        <progress id="progress" aria-label="Time left in this step"></progress>
+        <p id="timer-status" role="status"></p>
+      </div>
+      <blockquote id="example-copy"></blockquote>
+    </section>
+
+    <section class="slide" id="end" aria-labelledby="end-title" hidden>
+      <h1 class="eyeline" id="end-title" tabindex="-1">{{icon:alert}} End with this</h1>
+      <p class="warning">Severe symptoms need care at once, without any pause.</p>
+      <p class="emergency">For chest pain, trouble breathing, sudden weakness on one side of the body, heavy bleeding or fainting, call emergency services (112 in India).</p>
+    </section>
+
+    <div id="controls" hidden>
+      <button class="btn outline" type="button" id="back">{{icon:back}} Back</button>
+      <div id="timer-controls" hidden>
+        <button class="btn orange" type="button" id="start">{{icon:play}}<span>Start</span></button>
+        <button class="btn outline" type="button" id="pause" disabled>{{icon:pause}} Pause</button>
+      </div>
+      <button class="btn light" type="button" id="forward"><span>Next</span> {{icon:arrow}}</button>
+    </div>
+    <p id="mode-status" role="status"></p>
+  </div>
+</main>

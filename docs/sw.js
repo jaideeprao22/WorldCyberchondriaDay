@@ -1,7 +1,9 @@
 // Cache only immutable public resources and clean, query-free site routes.
-const VERSION = "eda9d8549616af88"
+const VERSION = "c9a8e497b94dce0a"
 const FILES = [
   "",
+  "assets/class.css",
+  "assets/class.js",
   "assets/fonts/dm-sans.woff2",
   "assets/fonts/newsreader-italic.woff2",
   "assets/fonts/newsreader.woff2",
@@ -16,6 +18,7 @@ const FILES = [
   "assets/note.js",
   "assets/open.js",
   "assets/site.css",
+  "class/",
   "note/",
   "privacy/"
 ]
