@@ -67,6 +67,24 @@ test('every page, stylesheet, script, image and fragment resolves under a projec
   assert.ok(home.includes('class="passage"'))
 })
 
+test('the short home page keeps the definition, action and urgent advice in view', () => {
+  const topics = [...home.matchAll(/<details\b([^>]*)>([\s\S]*?)<\/details>/g)]
+  assert.deepEqual(topics.map(([, attrs]) => attrs.match(/\bid="([^"]+)"/)[1]), [
+    'help', 'self-check', 'helps', 'activity', 'join', 'why', 'sources'
+  ])
+  for (const [, attrs, content] of topics) {
+    assert.doesNotMatch(attrs, /\bopen\b/)
+    assert.match(content, /^<summary>[^<]+/)
+  }
+  const visible = home.replace(/<details\b[\s\S]*?<\/details>/g, '')
+  assert.match(visible, /Cyberchondria is searching online/)
+  assert.match(visible, /Write down the one health worry/)
+  assert.match(visible, /href="note\/"/)
+  assert.match(visible, /Some symptoms need care today\./)
+  assert.match(visible, /112 in India/)
+  assert.match(visible, /data-declaration=/)
+})
+
 test('the media probe and offline requests retain access to a private preview', async () => {
   const { filmRequest } = await tsImport('../src/player.ts', import.meta.url)
   const probe = filmRequest(new URL('assets/art/sequence.mp4', base).href)

@@ -42,13 +42,18 @@ document.addEventListener('site-open', () => {
     setMotion(true)
   })
   let paused = reduced.matches
-  let distance = 1, start = 0, length = 1, titleTop = 0, end = 0
+  let distance = 1, filmDistance = 1, start = 0, length = 1, titleTop = 0, end = 0
   let y = window.scrollY, tick = 0, last = 0, previous = -1
   let crossing = 0
 
   function measure() {
     const viewport = window.innerHeight
     distance = Math.max(1, root.scrollHeight - viewport)
+    // Opening a reading should not rewind the sculpture at the same scroll position.
+    filmDistance = distance
+    for (const body of document.querySelectorAll<HTMLElement>('.reading[open] > .reading-body')) {
+      filmDistance -= body.offsetHeight
+    }
     const gap = passage.getBoundingClientRect()
     start = Math.max(0, window.scrollY + gap.top - .77 * viewport)
     length = Math.max(1, gap.height + .22 * viewport)
@@ -63,7 +68,7 @@ document.addEventListener('site-open', () => {
     const progress = clamp(y / distance)
     if (progress === previous) return
     previous = progress
-    player.position(filmProgress(y, window.innerHeight, distance))
+    player.position(filmProgress(y, window.innerHeight, filmDistance))
     if (paused) return
     // Keep layout close to the visible text when the scrollbar jumps.
     // The film still moves through the intermediate poses in both directions.
@@ -114,9 +119,24 @@ document.addEventListener('site-open', () => {
   }
 
   addEventListener('hashchange', openAnchor)
+  // Following the same link after closing its details won't fire hashchange.
+  document.addEventListener('click', event => {
+    if (event.target instanceof Element && event.target.closest('a')?.getAttribute('href') === location.hash) {
+      openAnchor()
+    }
+  })
   addEventListener('scroll', requestPaint, { passive: true })
   addEventListener('resize', measure)
-  addEventListener('pageshow', measure)
+  addEventListener('pageshow', event => {
+    measure()
+    // After a reload other sections are closed, so a restored pixel offset
+    // may land well below the linked heading. Keep history restores intact.
+    if (event.persisted || !location.hash) return
+    const target = document.getElementById(location.hash.slice(1))
+    if (target?.closest('details[open]')) {
+      requestAnimationFrame(() => target.scrollIntoView({ behavior: 'instant' }))
+    }
+  })
   if ('ResizeObserver' in window) {
     const observer = new ResizeObserver(measure)
     observer.observe(document.getElementById('main')!)

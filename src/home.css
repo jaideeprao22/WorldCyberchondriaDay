@@ -26,10 +26,10 @@
 }
 .sculpture video, .sculpture canvas, .decoded .sculpture picture, .framed .sculpture picture { visibility: hidden }
 .decoded .sculpture video, .framed .sculpture canvas { visibility: visible }
-.show-passage .passage { height: 26vh; height: 26svh }
+.show-passage .passage { height: 20vh; height: 20svh }
 .still #artwork { --crossing: 1 !important; --centre: 0 !important }
 .still-right #artwork { --crossing: 0 !important }
-.still-right .chapter .chapter-body, .still-right .interlude > div { margin-inline: 0 auto }
+.still-right .chapter-body { margin-inline: 0 auto }
 .story { isolation: isolate }
 .hero-inner {
   min-height: 100vh; min-height: 100svh;
@@ -73,18 +73,14 @@
 .founder-text { display: grid; gap: .32rem; font-size: 1.03rem; font-weight: 500 }
 .founder-text small { font-size: .68rem; text-transform: uppercase; letter-spacing: .14em; font-weight: 500; color: #e7f1f2 }
 .founder-card svg { margin-left: .5rem; align-self: flex-start; margin-top: .38rem }
-.interlude, .chapter { position: relative; padding-block: clamp(2.5rem, 5.5svh, 4.5rem) }
-.interlude > div { width: 45%; max-width: 42rem; margin-inline: auto 1.4% }
-.interlude > div > p:first-child {
-  font-size: clamp(2.1rem, 3.8vw, 4.2rem); line-height: 1.14; font-weight: 420;
-  letter-spacing: -.048em; text-wrap: balance;
-}
-.first-observed { font-size: clamp(1rem, 1.3vw, 1.25rem); margin-top: 2rem; color: #fdf2da }
+.chapter { padding-block: clamp(2rem, 4.4svh, 3.75rem); scroll-margin-top: -1.75rem }
+.resources { padding-bottom: clamp(2rem, 5svh, 4.5rem) }
+.observance { color: #dce6e8; font-size: 1rem }
+.first-observed:first-child { color: #fdf2da; font-size: clamp(1rem, 1.3vw, 1.25rem) }
 .first-observed small { font-size: .9em }
-.first-observed + .first-observed { margin-top: .4em; font-size: 1rem; color: #dce6e8 }
+.first-observed + .first-observed { margin-top: .55em }
 .declaration { font-size: .95rem; color: #dae7e9; line-height: 1.45 }
-.interlude .declaration { margin-top: 1rem }
-.chapter { scroll-margin-top: -1.75rem }
+.observance .declaration { margin-top: .35rem }
 .chapter-body { width: 45%; max-width: 42rem; text-shadow: 0 .1em .9em #0005 }
 .chapter-body { margin-inline: auto 1.4% }
 .chapter-body > * + * { margin-top: clamp(1.2rem, 1.65vw, 1.9rem) }
@@ -98,7 +94,7 @@
   font-size: clamp(3.1rem, 5.22vw, 5.8rem); line-height: 1.025; letter-spacing: -.059em; text-wrap: balance;
 }
 .chapter h2 span { display: block }
-.action h2 { font-size: clamp(2.35rem, 3.77vw, 4.45rem); line-height: 1.09; text-wrap: pretty }
+.action h2 { font-size: clamp(2.15rem, 3.22vw, 3.85rem); line-height: 1.09; text-wrap: pretty }
 .chapter .lead { font-size: clamp(1.37rem, 1.79vw, 1.95rem); line-height: 1.4; letter-spacing: -.025em; color: #fffcf8 }
 .story .prose { font-size: clamp(1.05rem, 1.25vw, 1.32rem); line-height: 1.55; color: #e8f0f0 }
 .story .prose > * + * { margin-block-start: .88em }
@@ -108,13 +104,15 @@
 .reading + .reading { border-top: 0 }
 .reading summary {
   list-style: none; display: flex; align-items: center; justify-content: space-between;
-  gap: 1em; padding-block: .97em; cursor: pointer; font-size: clamp(1rem,1.18vw,1.25rem); font-weight: 515;
+  gap: .65em; padding-block: .92em; min-height: 3.25rem; text-wrap: balance; cursor: pointer; font-size: clamp(1rem,1.18vw,1.25rem); font-weight: 515;
 }
 .reading summary::-webkit-details-marker { display: none }
-.reading summary svg { transition: transform .26s }
+.reading summary svg { transition: transform .26s; color: var(--accent) }
+.reading[open] summary, .reading summary:hover { color: var(--rust) }
 .reading[open] summary svg { transform: rotate(180deg) }
-.reading-body { padding-bottom: 1.6rem }
-.reading + .text-link { margin-top: .85rem }
+.reading-body { display: flow-root; padding-bottom: 1.6rem }
+.reading-body > h3 { font-size: clamp(1.4rem, 1.8vw, 1.85rem); line-height: 1.2; letter-spacing: -.035em; color: white }
+.reading-body .text-link { color: white }
 .advisory {
   display: flex; align-items: flex-start; gap: .9rem; border-radius: .95rem;
   padding: 1.35rem; font-size: clamp(.985rem, 1.06vw, 1.12rem); line-height: 1.55;
@@ -125,15 +123,14 @@
 .group-row { display: grid; grid-template-columns: 24% minmax(0,1fr); gap: 5%; align-items: start; padding-block: 1.18rem }
 .group-row + .group-row { border-top: 1px solid var(--rule) }
 .group-row .group-name { color: var(--rust); font-size: .9rem; padding-top: .18rem; line-height: 1.45 }
-.group-row h3 { font-size: 1.24rem; line-height: 1.26; letter-spacing: -.02em; font-weight: 570; margin-bottom: .37em }
+.group-row h4 { margin: 0 0 .37em; font-size: 1.24rem; line-height: 1.26; letter-spacing: -.02em; font-weight: 570 }
 .group-row div p { font-size: 1rem; color: #e4eaed; line-height: 1.52 }
 .group-row .text-link { margin-top: .38rem; margin-bottom: -.5rem; font-size: .97rem }
-.learning .prose .actions { margin-top: 1.35rem }
+#activity .actions { margin-top: 1.35rem }
 .signature { padding-top: 1.35rem; font-size: 1rem; line-height: 1.6; color: #dae5e7; border-top: 1px solid var(--rule) }
 .signature strong { font-size: 1.15em; color: #fff }
 .signature a { min-height: 2.75rem; display: inline-flex; align-items: center; gap: .3em; margin: .4rem .6rem -.75rem 0; color: white }
 .independent { margin-top: .9rem; color: #dae5e7; font-size: 1rem }
-#sources { margin-top: 1.35rem }
 #sources ol { padding-left: 1.55rem; font-size: 1rem }
 #sources li + li { margin-top: 1.45rem }
 #sources li::marker { color: var(--accent) }
@@ -146,9 +143,9 @@
   .reveal-ready .rise:nth-child(3) { transition-delay: 130ms }
 }
 @media (max-width: 69rem) {
-  .chapter-body, .interlude > div { width: 48%; margin-right: 0 }
+  .chapter-body { width: 48%; margin-right: 0 }
   .chapter h2 { font-size: 4.95vw }
-  .action h2 { font-size: 3.85vw }
+  .action h2 { font-size: 3.55vw }
   .group-row { display: block }
   .group-name { margin-bottom: .34em }
   .founder-art { width: 3.65rem; height: 3.65rem }
@@ -157,11 +154,11 @@
 @media (max-width: 47.5rem) {
   /* Keep the moving object in view while the copy passes below it. */
   :root {
-    --stage: min(32svh, 84vw); --cinema: calc(var(--header) + var(--stage));
+    --stage: min(24svh, 74vw); --cinema: calc(var(--header) + var(--stage));
     scroll-padding-top: calc(var(--cinema) + 2.65rem);
   }
   #artwork {
-    --available: min(14svh, 94vw - var(--stage));
+    --available: min(22svh, 94vw - var(--stage));
     --extra: clamp(0px, var(--title-top, 0px) - var(--cinema) - 2.5rem, var(--available));
     z-index: 2; bottom: auto; height: calc(var(--cinema) + var(--extra) + 2.6rem);
     mask-image: linear-gradient(black calc(100% - 2.6rem), transparent);
@@ -189,19 +186,18 @@
   .founder-text small { font-size: .55rem }
   .founder-card svg { margin: 0; width: .96rem }
   .founder-art { display: none }
-  .interlude { padding-block: 1.6rem 2rem }
-  .interlude > div { width: 100%; max-width: none; margin: 0 }
-  .interlude > div > p:first-child { font-size: clamp(1.85rem, 6.8vw, 2.75rem) }
-  .chapter { padding-block: 2.1rem }
+  .chapter { padding-block: 1.5rem }
+  .page-home .footer { padding-block: 1.5rem }
+  .page-home .fineprint { margin-top: 1rem; padding-top: 1rem }
   .chapter-body { position: relative; margin: 0; width: 100%; max-width: none }
   .chapter h2 { font-size: min(12vw, clamp(2.45rem, 10.35vw, 4.15rem)) }
-  .action h2 { font-size: min(11.5vw, clamp(2rem, 7.55vw, 3.75rem)) }
+  .action h2 { font-size: min(10.5vw, clamp(1.8rem, 7vw, 3.25rem)) }
   .chapter .lead { font-size: 1.29rem }
   .chapter-body > * + * { margin-top: 1.05rem }
   .scene-label { margin-bottom: .85rem }
   .group-row { padding-block: 1rem }
   .group-list { padding-inline: 1.2rem }
-  .advisory { padding: 1.13rem; gap: .75rem }
+  .advisory { padding: 1rem; gap: .62rem }
 }
 @media (max-width: 33rem) {
   .hero-edge .continue-link > span + span { position: absolute; clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden }
@@ -219,7 +215,7 @@
   #motion svg { width: .72rem; height: .72rem }
 }
 @media (max-width: 47.5rem) and (max-height: 43rem) {
-  :root { --stage: min(25svh, 65vw) }
+  :root { --stage: min(22svh, 65vw) }
   .hero-inner { gap: 1rem; padding-bottom: 1rem }
   .hero .display { font-size: min(13.12vw, 7.4svh, 5.25rem) }
 }
@@ -251,10 +247,10 @@
 @media print {
   .passage, #artwork, .hero-edge, .story svg, .story .btn, .text-link { display: none !important }
   .story *, .story { color: black !important; text-shadow: none; background: none; opacity: 1 !important; transform: none !important; transition: none !important }
-  .story-scene, .story .hero-inner, .story .chapter-body, .story .interlude { display: block; min-height: 0; padding: 0; margin: 1em 0; width: 100%; max-width: none }
+  .story-scene, .story .hero-inner, .story .chapter-body { display: block; min-height: 0; padding: 0; margin: 1em 0; width: 100%; max-width: none }
   .story h1, .story h2 { font-size: 24pt }
-  .story p, .story .prose, .interlude > div > p:first-child { font-size: 11pt }
-  .story summary, .story h2, .story h3 { break-after: avoid }
+  .story p, .story .prose { font-size: 11pt }
+  .story summary, .story h2, .story h3, .story h4 { break-after: avoid }
   .group-row, .advisory { break-inside: avoid }
   .story ::before { display: none }
   .date-badge { border: 0 }
