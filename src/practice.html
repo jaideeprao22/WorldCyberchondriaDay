@@ -1,0 +1,49 @@
+<main id="main" class="wrap tool-page practice" tabindex="-1">
+  <div class="practice-intro">
+    <div>
+      <p class="eyeline">{{icon:book}} Source practice</p>
+      <h1>Who wrote <em>this?</em></h1>
+    </div>
+    <p>Look at each example and answer four questions about its source. A site or chatbot name alone doesn’t tell you who wrote the content.</p>
+  </div>
+
+  <div id="exercise" class="exercise">
+    <section class="sample" aria-labelledby="sample-heading">
+      <div class="sample-caption">
+        <h2 id="sample-heading" tabindex="-1"></h2>
+        <span id="kind" class="eyeline"></span>
+      </div>
+      <div class="sample-window">
+        <div class="sample-bar" aria-hidden="true"><i></i><i></i><i></i><span></span></div>
+        <div class="sample-body">
+          <p class="label" id="publication"></p>
+          <h3 id="sample-title"></h3>
+          <p id="byline"></p>
+          <p id="excerpt"></p>
+          <p id="evidence"></p>
+          <p id="sale"></p>
+        </div>
+      </div>
+      <p class="invented">{{icon:info}} Invented for practice</p>
+    </section>
+
+    <div class="response">
+      <section id="checks" aria-label="Four source checks">
+        <div id="fields"></div>
+        <p id="choose-answer" role="alert"></p>
+        <button type="button" class="btn dark" id="reveal">Show answer {{icon:arrow}}</button>
+      </section>
+      <section id="feedback" aria-labelledby="spotted" hidden>
+        <h2 id="spotted" tabindex="-1"></h2>
+        <p id="reason"></p>
+        <dl id="key"></dl>
+        <button id="advance" class="btn dark" type="button"><span>Next example</span> {{icon:arrow}}</button>
+      </section>
+    </div>
+  </div>
+  <section id="done" hidden aria-labelledby="done-title">
+    <h2 id="done-title" tabindex="-1">That’s all eight examples.</h2>
+    <p>On a health page, in a video or in a chatbot answer, look for the writer, the date, the source and anything for sale.</p>
+    <a class="btn dark" href="../">{{icon:back}} Back to the day</a>
+  </section>
+</main>

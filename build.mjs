@@ -22,6 +22,7 @@ const pages = [
   ['note', 'My note for the doctor', 'Write one health worry and one question for a doctor or health worker. Your answers stay on this device.'],
   ['class', 'Pause, Check, Ask', 'A five-minute, teacher-led class activity. Use one shared example and keep students’ health worries private.'],
   ['print', 'Print kit', 'A4 posters, a clinic notice, question slips and a worksheet and teacher’s guide for Pause, Check, Ask.'],
+  ['practice', 'Who wrote this?', 'Eight invented health pages, videos and chatbot replies to practise spotting authors, dates, sources and sales.'],
   ['privacy', 'Privacy', 'How this site keeps your notes on your device.']
 ].map(([key, title, description]) => ({
   key, title, description, path: key === 'home' ? '' : key + '/'

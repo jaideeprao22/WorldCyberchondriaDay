@@ -1,0 +1,76 @@
+.practice { padding-top: clamp(2rem, 4.5vw, 5rem) }
+.practice-intro { display: grid; grid-template-columns: 1.1fr 1fr; align-items: end; gap: 8% }
+.practice-intro h1 { font-size: clamp(3rem, 5.6vw, 6rem); margin-top: .32em }
+.practice-intro > p { font-size: clamp(1.07rem, 1.35vw, 1.35rem); line-height: 1.55; max-width: 48ch }
+.practice-intro .eyeline { color: var(--rust) }
+.exercise { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 8%; margin-top: clamp(2.2rem, 4.5vw, 5.5rem) }
+.sample-caption, .sample-bar, .invented, #key > div, #key dd, .choices {
+  display: flex; align-items: center; gap: .7rem; flex-wrap: wrap;
+}
+.sample-caption, #key > div { justify-content: space-between }
+.sample-caption h2 { font-size: clamp(1.1rem, 1.5vw, 1.55rem); letter-spacing: -.03em }
+.sample-caption .eyeline { font-size: .77rem; color: var(--rust) }
+.sample-window {
+  margin-top: 1.12rem; background: var(--sheet); border-radius: 1rem;
+  border: 1px solid var(--rule); font-size: clamp(1.09rem, 1.4vw, 1.32rem);
+}
+.sample-bar { flex-wrap: nowrap; gap: .36rem; height: 2.8rem; padding-inline: 1.42rem; border-bottom: 1px solid var(--rule) }
+.sample-bar i { width: .5rem; height: .5rem; border-radius: 100%; background: var(--sub); flex: none }
+.sample-bar span { display: block; margin-inline: 1em 0; width: 50%; height: .54rem; border-radius: 1em; background-color: var(--rule) }
+.sample-body { padding: clamp(1.55rem, 3.25vw, 3rem); line-height: 1.5 }
+.sample-body .label { margin-bottom: 1.3rem }
+.sample-body h3 { font-size: clamp(1.75rem, 2.6vw, 2.8rem); line-height: 1.1; letter-spacing: -.04em }
+.sample-body p:empty { display: none }
+.sample-body p:not(.label) { margin-top: .85em }
+#byline, #evidence { font-size: .91em; color: var(--sub) }
+#sale { border-top: 1px solid var(--rule); padding-top: 1.1rem; font-weight: 620 }
+.invented { margin-top: 1.1rem; color: var(--sub); gap: .45em; font-size: 1rem }
+.response { font-size: clamp(1.06rem, 1.4vw, 1.25rem) }
+#fields, #key { border-top: 1px solid var(--rule) }
+#fields fieldset, #key > div {
+  padding: 1.25rem 0; border: 0; border-bottom: 1px solid var(--rule);
+  margin: 0; min-inline-size: 0;
+}
+#fields legend { float: left; width: calc(100% - 9.75rem); line-height: 1.3; font-weight: 530; padding: .28rem 0 }
+.choices { gap: .46rem; justify-content: flex-end; min-height: 2.85rem }
+.choices label { display: block; position: relative; cursor: pointer }
+.choices input { position: absolute; margin: 0; inset: 0; opacity: 0; width: 100%; height: 100%; cursor: pointer }
+.choices span {
+  border: 1px solid currentColor; display: inline-flex; min-height: 2.8rem;
+  padding: .65rem 1.1rem; min-width: 4.1rem; justify-content: center;
+  font-size: 1rem; border-radius: 2rem; font-weight: 540; align-items: center;
+}
+.choices input:checked + span { background: var(--ink); color: var(--sheet); border-color: var(--ink) }
+.choices input:focus-visible + span { outline: .18rem solid var(--focus, #07589c); outline-offset: .22rem }
+.choices input:hover + span { box-shadow: inset 0 0 0 1px var(--ink) }
+#choose-answer:not(:empty) { color: var(--rust); margin-top: 1rem }
+#reveal, #advance { margin-top: 1.8rem }
+#spotted, #done-title { font-size: clamp(1.95rem, 3.1vw, 3rem); line-height: 1.12; letter-spacing: -.045em }
+#reason, #done p { margin: .9em 0 1.5em }
+#key > div { padding-block: 1.05rem }
+#key dt { font-weight: 540 }
+#key dd { font-weight: 620; line-height: 1.4 }
+#key span { min-width: 7.6em; font-size: .87em; text-align: end; color: var(--sub); font-weight: 460 }
+#key .matched { color: var(--rust); font-weight: 560 }
+#done { border-top: 1px solid var(--rule); margin-top: 3rem; padding-top: 3rem }
+#done p { max-width: 50ch; font-size: 1.2rem }
+@media (max-width: 61rem) {
+  .exercise, .practice-intro { gap: 5% }
+  #fields legend { float: none; width: 100%; padding: 1rem 0 0 }
+  #fields fieldset { padding-block: .6rem 1rem }
+  .choices { justify-content: start }
+}
+@media (max-width: 47.5rem) {
+  .exercise, .practice-intro { grid-template-columns: 100%; gap: 1.2rem }
+  .exercise { margin-top: 2rem; gap: 1.65rem }
+  .practice-intro h1 { font-size: clamp(2.5rem, 8.5vw, 3.6rem) }
+  .sample-body { padding: 1.25rem }
+  .sample-body .label { margin-bottom: 1rem }
+  .sample-body h3 { font-size: 1.55rem }
+  .sample-bar { padding-inline: 1.25rem; height: 2.25rem }
+  #fields legend { font-size: 1.07rem }
+  #key dd { gap: .2rem .75rem }
+}
+@media (forced-colors: active) {
+  .choices input:checked + span { border: .22rem solid Highlight; text-decoration: underline }
+}
