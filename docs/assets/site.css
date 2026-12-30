@@ -169,7 +169,16 @@ strong { font-weight: 720 }
   max-width: max(38vw, 100svh - var(--header) - 9rem);
 }
 .cover-frame .machine { max-width: max(38vw, 76svh) }
-.machine img {
+.cover-art {
+  aspect-ratio: 1; background: url('heart-800.webp') center/contain no-repeat;
+}
+@media (max-width: 32rem) and (max-resolution: 1.25dppx) {
+  .cover-art { background-image: url('heart-480.webp') }
+}
+@media (min-width: 55rem) and (min-resolution: 1.5dppx) {
+  .cover-art { background-image: url('heart-1254.webp') }
+}
+.machine img, .cover-art {
   display: block; width: 100%; height: auto;
   mask-image: linear-gradient(to right, transparent, #000 .65%, #000 96%, transparent),
               linear-gradient(transparent, #000 3%, #000 95%, transparent);

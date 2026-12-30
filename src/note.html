@@ -1,0 +1,119 @@
+<main id="main" class="wrap note-page" tabindex="-1">
+  <div class="note-tools">
+    <p>{{icon:shield}}<span>What you type stays on this device. We send nothing.</span></p>
+    <div>
+      <button class="clean" id="care-today" type="button">{{icon:alert}} Care today</button>
+      <button class="clean" id="clear-note" type="button">{{icon:trash}} Clear my note</button>
+    </div>
+  </div>
+
+  <div class="notebook">
+    <div class="note-title">
+      <svg aria-hidden="true" viewBox="0 0 90 80" class="pixel-note">
+        <path fill="var(--sheet)" d="M6 4h45l12 12v58H6z"/>
+        <path fill="currentColor" fill-rule="evenodd" d="M4 2h49v5h5v5h5v5h3v59H4zM9 7v64h52V22H46V7zm42 2v8h8v-3h-4V9z"/>
+        <path fill="currentColor" d="M17 27h24v4H17zm0 11h30v4H17zm0 11h17v4H17z"/>
+        <path fill="var(--accent)" d="M36 61V49h5v-5h5v-5h5v-5h5v-5h5v-5h5v-5h5v-5h6v5h5v5h5v5h-5v5h-5v5h-5v5h-5v5h-5v5h-5v5h-5v4H36z"/>
+        <path fill="currentColor" d="M36 55h8v8h-8zm31-35h5v5h-5zm5 5h5v5h-5zm5 5h5v5h-5z"/>
+      </svg>
+      <h1 class="tool-title">My note for <em>the doctor.</em></h1>
+      <p id="note-intro">Write down one health worry and the question you want to ask a doctor or health worker.</p>
+      <p class="small-note">Your draft is cleared when you leave or reload this page.</p>
+    </div>
+
+    <div class="paper-panel">
+      <section id="safety" aria-labelledby="safety-title">
+        <p class="eyeline">{{icon:alert}} Before you start</p>
+        <h2 tabindex="-1" id="safety-title">Some symptoms need care today.</h2>
+        <div class="care-list">
+          <p>See a doctor straight away if a symptom is severe or getting worse.</p>
+          <p>For chest pain, trouble breathing, sudden weakness on one side of the body, heavy bleeding or fainting, call emergency services at once (<a href="tel:112" aria-label="112 in India, call emergency services">112 in India</a>).</p>
+        </div>
+        <button type="button" class="btn dark" id="continue">{{icon:check}} None of these now</button>
+      </section>
+
+      <section id="question" hidden aria-labelledby="question-title">
+        <p class="eyeline" id="step-label"></p>
+        <div class="step-track" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+        <h2 id="question-title"><label for="answer" id="prompt"></label></h2>
+        <p id="hint"></p>
+        <textarea id="answer" rows="4" dir="auto" autocomplete="off" autocorrect="off" spellcheck="false" data-gramm="false" data-gramm_editor="false" data-enable-grammarly="false" aria-describedby="step-label hint count"></textarea>
+        <div class="entry-meta">
+          <span id="required" role="alert"></span>
+          <span id="count"></span>
+        </div>
+        <div class="actions step-controls">
+          <button type="button" class="btn outline" id="previous">{{icon:back}} Back</button>
+          <button type="button" class="btn dark" id="next"><span>Next</span>{{icon:arrow}}</button>
+        </div>
+      </section>
+
+      <section id="complete" hidden aria-labelledby="ready-title">
+        <div class="note-sheet">
+          <p class="eyeline">{{icon:check}} Ready to take with you</p>
+          <h1 id="ready-title" tabindex="-1">My note for the doctor</h1>
+          <dl id="answers"></dl>
+        </div>
+        <button type="button" class="clean edit-all" id="edit-note">{{icon:pencil}} Edit answers</button>
+      </section>
+    </div>
+  </div>
+
+  <section id="note-actions" hidden aria-label="Use your note">
+    <div class="actions">
+      <button class="btn dark" id="print" type="button">{{icon:print}} Print</button>
+      <button class="btn outline" id="copy" type="button">{{icon:copy}} Copy</button>
+      <button class="btn outline" id="share" type="button">{{icon:share}} Share on WhatsApp</button>
+      <button class="btn outline" id="calendar" type="button">{{icon:calendar}} Add to calendar</button>
+    </div>
+    <p class="closing">Your worry is written down. You can stop searching it now and take this note to your doctor.</p>
+  </section>
+  <p class="live-status" id="status" role="status"></p>
+
+  <dialog id="care-dialog" aria-labelledby="care-heading">
+    <h2 id="care-heading">Some symptoms need care today.</h2>
+    <div class="care-list"></div>
+    <button type="button" class="btn dark" data-close>Close</button>
+  </dialog>
+
+  <dialog id="clear-dialog" aria-labelledby="clear-title">
+    <h2 id="clear-title">Clear my note?</h2>
+    <p>This will erase all five answers from this tab. Copies you printed, copied or shared stay where you put them.</p>
+    <div class="actions">
+      <button type="button" class="btn outline" data-close autofocus>Keep my note</button>
+      <button class="btn dark" type="button" id="confirm-clear">Clear my note</button>
+    </div>
+  </dialog>
+
+  <dialog id="share-dialog" aria-labelledby="share-title" aria-describedby="share-warning">
+    <h2 id="share-title">Share on WhatsApp?</h2>
+    <p id="share-warning"><strong>The message will contain your health details.</strong> Share only with someone you trust. Check the recipient before sending.</p>
+    <p id="share-instructions"></p>
+    <div class="actions">
+      <button type="button" class="btn outline" data-close autofocus>Cancel</button>
+      <button class="btn dark" id="confirm-share" type="button">Choose WhatsApp</button>
+      <a class="btn dark" id="whatsapp-link" href="https://web.whatsapp.com/" target="_blank" rel="noreferrer noopener" hidden>Open WhatsApp {{icon:external}}</a>
+    </div>
+    <p id="sharing-status" role="status"></p>
+  </dialog>
+
+  <dialog id="calendar-dialog" aria-labelledby="calendar-title">
+    <h2 id="calendar-title">Add to calendar</h2>
+    <p>Pick a day in the first week of January. The all-day event is called “Personal appointment”. Your note and health details stay out of it.</p>
+    <label for="appointment">Day</label>
+    <select id="appointment"></select>
+    <div class="actions">
+      <a class="btn dark" id="ics" download="personal-appointment.ics">{{icon:download}} Calendar file (.ics)</a>
+      <a class="btn outline" id="google" target="_blank" rel="noreferrer noopener">Google Calendar {{icon:external}}</a>
+    </div>
+    <p class="small-note">Open the file in your calendar on iPhone or a calendar app that supports .ics on Android. You can also use the Google Calendar button. Save the event in the app.</p>
+    <button type="button" class="clean" data-close>Close</button>
+  </dialog>
+
+  <dialog id="copy-dialog" aria-labelledby="copy-title">
+    <h2 id="copy-title">Copy your note</h2>
+    <p>Automatic copying is unavailable. Select the text and use your device’s Copy command.</p>
+    <textarea id="manual-copy" aria-label="Note to copy" readonly rows="7" spellcheck="false" autocomplete="off"></textarea>
+    <button type="button" class="btn dark" data-close>Close</button>
+  </dialog>
+</main>

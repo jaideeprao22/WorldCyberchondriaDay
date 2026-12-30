@@ -5,19 +5,19 @@ const founder = 'https://jaideeprao.com/'
 const brand = `<span class="wordmark">${globe}WCD</span>`
 const brandLink = root => `<a class="brand" href="${root}" aria-label="WCD — World Cyberchondria Day home">${brand}</a>`
 
-function picture(root, live) {
-  return `<div class="machine${live ? ' lit' : ''}" aria-hidden="true">
+function picture(root) {
+  return `<div class="machine lit" aria-hidden="true">
     <img src="${root}assets/heart-800.webp" width="1254" height="1254"
       srcset="${root}assets/heart-480.webp 480w, ${root}assets/heart-800.webp 800w, ${root}assets/heart-1254.webp 1254w"
       sizes="(max-width: 760px) 88vw, (max-width: 1550px) 47vw, 735px"
-      ${live ? 'fetchpriority="high"' : 'loading="lazy"'} alt="">
+      fetchpriority="high" alt="">
   </div>`
 }
 
 const headline = `<h1 class="display">World <span>Cyberchondria</span> Day<span class="stop">.</span></h1>`
 const dateMark = `<span class="date-mark" aria-hidden="true">${icon('calendar')}</span>`
 
-function cover(root) {
+function cover() {
   return `<main id="opening" class="cover">
     <div class="cover-frame wrap">
       <div class="rule top-rule" aria-hidden="true">${globe}<span></span><i class="stripes"></i></div>
@@ -27,7 +27,7 @@ function cover(root) {
           ${headline}
           <p class="byline">Dr. Jaideep Rao M.</p>
         </div>
-        ${picture(root, false)}
+        <div class="machine" aria-hidden="true"><span class="cover-art"></span></div>
       </div>
       <div class="rule bottom-rule" aria-hidden="true">${icon('plus')}<span></span>${icon('plus')}</div>
     </div>
@@ -37,7 +37,7 @@ function cover(root) {
 function nav(page, pages, root) {
   const links = [
     ['home', 'About the day', '#meaning'],
-    ['class', 'Class activity'], ['practice', 'Practice'], ['print', 'Print kit']
+    ['note', 'My note'], ['class', 'Class activity'], ['practice', 'Practice'], ['print', 'Print kit']
   ].filter(([key]) => pages.some(p => p.key === key))
   return `<header class="site-header wrap" id="top">
     ${brandLink(root)}
@@ -75,7 +75,7 @@ function footer(root) {
 export function layout({ page, pages, root, site, content, preview, has }) {
   const pageTitle = page.path ? page.title + ' — ' + title : title + ', 31 December — Dr. Jaideep Rao M.'
   const canonical = site.href + page.path
-  const body = content.replace('{{picture}}', picture(root, true)).replace('{{headline}}', headline)
+  const body = content.replace('{{picture}}', picture(root)).replace('{{headline}}', headline)
     .replace('{{dateMark}}', dateMark)
   return `<!doctype html>
 <html lang="en"${preview ? ' data-preview' : ''}>
@@ -106,7 +106,7 @@ export function layout({ page, pages, root, site, content, preview, has }) {
   ${has('js') ? `<script defer src="${root}assets/${page.key}.js"></script>` : ''}
 </head>
 <body class="page-${page.key}">
-  ${cover(root)}
+  ${cover()}
   <template id="site">
     <a class="skip" href="#main">Skip to main content</a>
     ${nav(page, pages, root)}
