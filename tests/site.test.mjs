@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict'
 import { existsSync, readFileSync } from 'node:fs'
 import { test } from 'node:test'
+import { tsImport } from 'tsx/esm/api'
 import { qrCode } from '../src/sheets.mjs'
 
 const output = new URL('../docs/', import.meta.url)
@@ -23,7 +24,11 @@ test('the launch screen precedes the inert site on every public page', () => {
     assert.doesNotMatch(cover, /<a |<button|<input|<textarea/)
     assert.match(html, /<template id="site">/)
     assert.match(html, /<meta name="robots" content="noindex,nofollow">/)
-    assert.match(html, /connect-src 'none'/)
+    if (html === home) {
+      assert.match(html, /connect-src 'self'; media-src 'self' blob:/)
+    } else {
+      assert.match(html, /connect-src 'none'/)
+    }
     assert.match(html, /form-action 'none'/)
   }
   assert.equal((home.match(/data-declaration=/g) || []).length, 2)
@@ -33,7 +38,7 @@ test('the launch screen precedes the inert site on every public page', () => {
 test('every page, stylesheet, script, image and fragment resolves under a project path', () => {
   const root = new URL('https://example.org/project/')
   for (const [route, html] of pages) {
-    for (const [, attr, value] of html.matchAll(/\b(href|src|srcset)="([^"]+)"/g)) {
+    for (const [, attr, value] of html.matchAll(/\b(href|src|srcset|data-film|data-compact)="([^"]+)"/g)) {
       if (value.startsWith('data:image/')) continue
       if (/^(https:|tel:)/.test(value)) {
         assert.equal(attr, 'href', 'Only links may go off site')
@@ -51,12 +56,103 @@ test('every page, stylesheet, script, image and fragment resolves under a projec
         assert.ok(existsSync(new URL(path, output)), route + ' → ' + value)
       }
     }
-    for (const match of html.matchAll(/data-art="(\w+)"/g)) {
-      for (const suffix of ['', '-sm']) assert.ok(existsSync(new URL('assets/art/' + match[1] + suffix + '.webp', output)))
-    }
   }
   assert.equal((home.match(/class="story-scene /g) || []).length, 6)
-  assert.equal((home.match(/data-art=/g) || []).length, 6)
+  assert.equal((home.match(/<video /g) || []).length, 1)
+  const video = home.match(/<video [^>]+>/)[0]
+  assert.match(video, /muted/)
+  assert.match(video, /playsinline/i)
+  assert.doesNotMatch(video, /autoplay|loop|https?:/i)
+  assert.ok(home.includes('class="passage"'))
+})
+
+test('the mobile and desktop films have the same duration and frequent seek points', () => {
+  const films = [...home.matchAll(/data-(?:film|compact)="([^"]+\.mp4)"/g)]
+  assert.equal(films.length, 2)
+  const sizes = films.map(([, path]) => {
+    const mp4 = readFileSync(new URL(path, output))
+    // The single silent track uses constant-rate frames and front-loaded metadata.
+    assert.equal(mp4.toString('ascii', 4, 8), 'ftyp')
+    assert.ok(mp4.indexOf('moov') < mp4.indexOf('mdat'))
+    assert.equal(mp4.subarray(0, mp4.indexOf('mdat')).indexOf('soun'), -1)
+    const table = (box, offset) => {
+      const pos = mp4.indexOf(box)
+      assert.ok(pos > 0 && pos < mp4.indexOf('mdat'), box)
+      return mp4.readUInt32BE(pos + offset)
+    }
+    assert.equal(table('stsz', 12), 301)
+    assert.equal(table('mdhd', 16) / table('stts', 16), 30)
+    const count = table('stss', 8)
+    let last = 0
+    for (let n = 0; n < count; n++) {
+      const index = table('stss', 12 + 4 * n)
+      assert.ok(index - last > 0 && index - last <= 6)
+      last = index
+    }
+    assert.ok(301 - last < 6)
+    return mp4.length
+  })
+  assert.ok(sizes[1] < sizes[0])
+})
+
+test('large scroll jumps still pass through intermediate poses at different refresh rates', async () => {
+  const { advanceScroll } = await tsImport('../src/player.ts', import.meta.url)
+  const distance = 9200
+  for (const [from, to] of [[0, distance], [distance, 0]]) {
+    const next = advanceScroll(from, to, 2000)
+    assert.ok(Math.abs(next - (from + (to - from) * .12)) < .001)
+    let y = from
+    for (let i = 0; i < 2; i++) y = advanceScroll(y, to, 1000 / 120)
+    assert.ok(Math.abs(y - next) < .001)
+    for (let i = 0; i < 120; i++) y = advanceScroll(y, to, 1000 / 60)
+    assert.equal(y, to)
+  }
+})
+
+test('a late decode lands on the latest requested frame in either direction', async () => {
+  const { videoTimeline } = await tsImport('../src/player.ts', import.meta.url)
+  const targets = []
+  class Movie extends EventTarget {
+    duration = NaN
+    seeking = false
+    set currentTime(value) {
+      assert.equal(this.seeking, false)
+      this.seeking = true
+      targets.push(Math.floor(value * 30))
+    }
+    decoded() {
+      this.seeking = false
+      this.dispatchEvent(new Event('seeked'))
+    }
+  }
+  const movie = new Movie()
+  const timeline = videoTimeline(movie)
+  timeline.enable(true)
+  timeline.position(-.01)
+  assert.deepEqual(targets, [])
+  movie.duration = 301 / 30
+  movie.dispatchEvent(new Event('loadedmetadata'))
+  assert.deepEqual(targets, [], 'Let the browser decode the first frame before any seek')
+  timeline.position(.9)
+  timeline.position(.25)
+  timeline.position(.5)
+  assert.deepEqual(targets, [270])
+  movie.decoded()
+  timeline.position(.8)
+  timeline.position(1.03)
+  movie.decoded()
+  movie.decoded()
+  timeline.position(1)
+  assert.deepEqual(targets, [270, 150, 300])
+  timeline.enable(false)
+  timeline.position(.43)
+  timeline.position(.25)
+  assert.equal(targets.length, 3)
+  timeline.enable(true)
+  timeline.position(0)
+  movie.decoded()
+  movie.decoded()
+  assert.deepEqual(targets, [270, 150, 300, 75, 0])
 })
 
 test('canonical addresses, QR code, sharing image and sitemap use the same domain', () => {

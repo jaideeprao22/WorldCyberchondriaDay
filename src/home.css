@@ -2,37 +2,34 @@
 @import "tailwindcss/utilities.css" layer(utilities) source(none);
 @source "./Story.tsx";
 
-/* A scene is a full-bleed photograph, never a cropped texture on a moving mesh. */
-#artwork { z-index: -1; background: #031117 }
-.frame, .frame::after, .frame img, .frame picture { position: absolute; inset: 0; width: 100%; height: 100% }
-.frame { background: #030f14; visibility: hidden }
-.frame-thought { visibility: visible; --focus-x: 43%; --shift: 7.5 }
-.frame-loop { --focus-x: 26% }
-.frame-note { --focus-x: 73% }
-.frame-shared { --focus-x: 27% }
-.frame-learn { --focus-x: 76% }
-.frame-flight { --focus-x: 28% }
-.frame img { display: block; object-fit: cover; object-position: var(--focus-x) 50%; color: transparent }
-.frame-thought img {
-  object-position: calc(var(--focus-x) + var(--shift) * 1vw) 32%;
-  mask-image: linear-gradient(90deg, transparent 7.5%, black 25%);
+/* The studio footage has a black matte. Screen blending lets the night
+   sky extend to every edge without cropping any part of the sculpture. */
+#artwork {
+  --crossing: 0; --centre: 0; --progress: 0; --footer: 0px; --fit: 1;
+  --side: min(23.45vw, 26rem);
+  --shift: calc((1 - 2 * var(--crossing)) * var(--side));
+  z-index: -1; isolation: isolate; background: #020e15;
 }
-.frame::after {
-  content: "";
-  background: linear-gradient(90deg, #000c11c2 0%, #000d138a 42%, transparent 67%);
+.atmosphere {
+  position: absolute; inset: -8% -25%;
+  background: var(--sky) center / cover no-repeat;
+  transform: translate3d(var(--shift), calc((.5 - var(--progress)) * 9%), 0);
 }
-.frame:nth-child(even)::after {
-  background: linear-gradient(270deg, #000c11c2 0%, #000d138a 42%, transparent 67%);
+.sculpture {
+  position: absolute; width: min(53vw, 76svh, 61rem); aspect-ratio: 1;
+  left: 50%; top: 50%; mix-blend-mode: screen;
+  transform: translate3d(calc(-50% + var(--shift)), calc(-50% - 3.3svh + var(--crossing) * 6.6svh + var(--centre) * 3svh - var(--footer) / 2), 0)
+    scale(calc((1 + .074 * var(--centre) + .055 * var(--crossing)) * var(--fit)));
 }
-.frame-thought::after {
-  background: linear-gradient(90deg,#00090e70,transparent 67%),linear-gradient(0deg,#000d15a3,transparent 55%, #00090e26);
+.sculpture video, .sculpture img, .sculpture picture {
+  position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; display: block;
 }
-.frame-learn::after { background: linear-gradient(90deg,#020d10e0 0%,#061219c5 43%,transparent 70%) }
-.vignette {
-  background: linear-gradient(#020b1263,transparent 23%,transparent 70%,#010d13a1);
-  box-shadow: inset 0 0 13vw #00000017;
-}
-#filaments { mix-blend-mode: screen; opacity: .86 }
+.sculpture video, .decoded .sculpture picture { visibility: hidden }
+.decoded .sculpture video { visibility: visible }
+.show-passage .passage { height: 80vh; height: 80svh }
+.still #artwork { --crossing: 1 !important; --centre: 0 !important }
+.still-right #artwork { --crossing: 0 !important }
+.still-right .chapter .chapter-body, .still-right .interlude > div { margin-inline: 0 auto }
 .story { isolation: isolate }
 .hero-inner {
   min-height: 100vh; min-height: 100svh;
@@ -62,29 +59,24 @@
   border-radius: 1.1rem; text-decoration: none; background-color: #14313b73;
   transition: border-color .35s, background-color .35s;
 }
+@media (min-width: 47.51rem) {
+  .still:not(.still-right) .hero-copy { align-self: flex-end }
+  .reveal-ready .founder-card:not(:focus) { opacity: var(--opacity, 1) }
+  .reveal-ready .founder-card.departed:not(:focus) { pointer-events: none }
+}
 .founder-card:hover { border-color: #ffffff90; background: #345563a1 }
 .founder-art {
-  width: 4.2rem; height: 4.65rem; border-radius: .6rem;
-  background: var(--portrait) 8% center / cover;
+  width: 4.3rem; height: 4.3rem; mix-blend-mode: screen; border-radius: 50%;
+  mask-image: radial-gradient(closest-side, black 77%, transparent 100%);
 }
 .founder-text { display: grid; gap: .32rem; font-size: 1.03rem; font-weight: 500 }
 .founder-text small { font-size: .68rem; text-transform: uppercase; letter-spacing: .14em; font-weight: 500; color: #e7f1f2 }
 .founder-card svg { margin-left: .5rem; align-self: flex-start; margin-top: .38rem }
-.interlude {
-  min-height: 80vh; min-height: 80svh; text-align: center;
-  padding-block: clamp(4.5rem, 14svh, 10rem);
-}
-.interlude::before {
-  content: ""; position: absolute;
-  background: radial-gradient(ellipse at center,#03111893 12%, #03111816 59%, transparent 80%),
-    linear-gradient(transparent,#03111862 42%,#03111871 68%,transparent);
-  inset: -10svh 0; z-index: -1;
-}
-.interlude { position: relative; width: 100%; padding-inline: var(--edge) }
-.interlude > div { max-width: 64rem; margin-inline: auto }
+.interlude { min-height: 76svh; position: relative; padding-block: clamp(4.5rem, 14svh, 10rem) }
+.interlude > div { width: 45%; max-width: 42rem; margin-inline: auto 1.4% }
 .interlude > div > p:first-child {
   font-size: clamp(2.1rem, 3.8vw, 4.2rem); line-height: 1.14; font-weight: 420;
-  letter-spacing: -.048em; margin-inline: auto; text-wrap: balance; max-width: 29ch;
+  letter-spacing: -.048em; text-wrap: balance;
 }
 .first-observed { font-size: clamp(1rem, 1.3vw, 1.25rem); margin-top: 2rem; color: #fdf2da }
 .first-observed small { font-size: .9em }
@@ -94,7 +86,7 @@
 .chapter { min-height: 100svh; scroll-margin-top: calc(-1 * var(--header)); display: flex; align-items: center; position: relative; padding-block: max(12svh, 7.5rem) max(15svh, 6.5rem) }
 .chapter + .chapter { margin-top: 13svh }
 .chapter-body { width: 45%; max-width: 42rem; text-shadow: 0 .1em .9em #0005 }
-.chapter.right .chapter-body { margin-left: auto; margin-right: 1.4% }
+.chapter-body { margin-inline: auto 1.4% }
 .chapter-body > * + * { margin-top: clamp(1.55rem, 2.1vw, 2.35rem) }
 .scene-label {
   display: inline-flex; align-items: center; gap: .82em; text-transform: uppercase;
@@ -147,33 +139,45 @@
 #sources li:target { background: #a7823740; outline: .25rem solid #a7823740 }
 @media (prefers-reduced-motion:no-preference) {
   html.reveal-ready { scroll-behavior: smooth }
-  .reveal-ready .rise { transition: opacity .67s ease-out, transform .67s cubic-bezier(.19,.64,.34,1) }
+  .reveal-ready .rise.seen { transition: opacity .67s ease-out, transform .67s cubic-bezier(.19,.64,.34,1) }
   .reveal-ready .rise:not(.seen):not(:focus-within) { transform: translateY(1.5rem); opacity: 0 }
   .reveal-ready .rise:nth-child(2) { transition-delay: 75ms }
   .reveal-ready .rise:nth-child(3) { transition-delay: 130ms }
 }
 @media (max-width: 69rem) {
-  .chapter-body { width: 49% }
-  .chapter.right .chapter-body { margin-right: 0 }
-  .frame:nth-child(n+2)::after { background: linear-gradient(90deg,#000e15ba,#000e15af 49%,transparent 77%) }
-  .frame:nth-child(even)::after { background: linear-gradient(270deg,#000e15ba,#000e15af 49%,transparent 77%) }
+  .chapter-body, .interlude > div { width: 48%; margin-right: 0 }
   .chapter h2 { font-size: 4.95vw }
   .action h2 { font-size: 3.85vw }
   .group-row { display: block }
   .group-name { margin-bottom: .34em }
-  .founder-art { width: 3.6rem; height: 3.9rem }
+  .founder-art { width: 3.65rem; height: 3.65rem }
   .founder-text { font-size: .97rem }
 }
 @media (max-width: 47.5rem) {
-  .frame img { height: max(63svh, 77vw); object-position: var(--focus-x) 30% }
-  .frame-thought { --focus-x: 60.5%; --shift: 0 }
-  .frame-thought img { height: max(66svh, 85vw); object-position: var(--focus-x) top; mask-image: none }
-  .frame-learn img { height: max(53svh, 76vw); object-position: 85% 82%; mask-image: linear-gradient(black 82%, transparent) }
-  .frame::after, .frame:nth-child(n)::after {
-    background: linear-gradient(0deg,#020e14 0%,#020e14 35%,#020e148a 52%,#020e1411 78%,#020e144d);
+  /* Keep the moving object in view while the copy passes below it. */
+  :root {
+    --stage: min(32svh, 84vw); --cinema: calc(var(--header) + var(--stage));
+    scroll-padding-top: calc(var(--cinema) + 2.65rem);
   }
-  .frame.frame-thought::after { background: linear-gradient(0deg,#020e14 0%,#020e14 34%,#020e1455 54%,transparent 78%); }
-  .hero-inner { padding-block: 38svh 1.65rem; gap: 2.4rem }
+  #artwork {
+    --available: min(14svh, 94vw - var(--stage));
+    --extra: clamp(var(--centre) * var(--available), var(--title-top, 0px) - var(--cinema) - 2.5rem, var(--available));
+    --drop: calc(var(--centre) * 12svh);
+    z-index: 2; bottom: auto; height: calc(var(--cinema) + var(--extra) + var(--drop) + 2.6rem);
+    mask-image: linear-gradient(black calc(100% - 2.6rem), transparent);
+  }
+  .still #artwork { --extra: 0px }
+  .atmosphere {
+    inset: -12% -25%; background-image: var(--sky-small); background-position: 49% 48%;
+    transform: translate3d(0, calc(4% - var(--progress) * 8%), 0);
+  }
+  .sculpture {
+    width: calc(var(--stage) + var(--extra));
+    top: calc(var(--header) + var(--drop)); transform: translate3d(-50%, 0, 0);
+  }
+  .page-home { background: #031117 }
+  .hero-inner { padding-block: calc(var(--cinema) + 2.5rem) 1.65rem; gap: 2.4rem }
+  .show-passage .passage { height: 16svh }
   .hero .display { font-size: min(13.12vw, 5.25rem) }
   .hero-edge { align-items: center; gap: .7rem }
   .continue-link { gap: .67rem; font-size: .8rem; min-height: 2.85rem }
@@ -184,15 +188,12 @@
   .founder-text small { font-size: .55rem }
   .founder-card svg { margin: 0; width: .96rem }
   .founder-art { display: none }
-  .interlude { min-height: 72svh }
+  .interlude { min-height: 62svh; padding-block: 4rem }
+  .interlude > div { width: 100%; max-width: none; margin: 0 }
   .interlude > div > p:first-child { font-size: clamp(1.85rem, 6.8vw, 2.75rem) }
-  .chapter { min-height: auto; scroll-margin-top: -10svh; padding-block: 44svh 4rem }
+  .chapter { min-height: auto; scroll-margin-top: 0; padding-block: 3.75rem 4rem }
   .chapter + .chapter { margin-top: 0 }
-  .chapter-body { position: relative; width: 100%; max-width: none }
-  .chapter-body::before {
-    position: absolute; content: ""; z-index: -1; inset: -8rem calc(-1 * var(--edge)) -5rem;
-    background: linear-gradient(transparent,#021117da 9rem,#021117ed calc(100% - 5rem),transparent);
-  }
+  .chapter-body { position: relative; margin: 0; width: 100%; max-width: none }
   .chapter h2 { font-size: min(12vw, clamp(2.45rem, 10.35vw, 4.15rem)) }
   .action h2 { font-size: min(11.5vw, clamp(2rem, 7.55vw, 3.75rem)) }
   .chapter .lead { font-size: 1.29rem }
@@ -218,13 +219,32 @@
   #motion { width: min(2.55rem, 13vw); height: min(2.55rem, 13vw) }
   #motion svg { width: .72rem; height: .72rem }
 }
+@media (max-width: 47.5rem) and (max-height: 34rem) {
+  :root { --stage: min(25svh, 65vw) }
+  .hero-inner { gap: 1.2rem }
+  .hero .display { margin-block: .35em }
+  .page-home .footer { padding-block: 1rem }
+  .page-home .footline .brand { display: none }
+  .page-home .fineprint { margin-top: .9rem; padding-top: .9rem; gap: .5rem }
+}
+/* Keep the final pose beside the footer on short landscape displays. */
+@media (max-height: 42rem) and (min-width: 47.51rem) {
+  #artwork { --fit: 1 !important; --footer: 0px !important }
+  .page-home .footer { margin-inline: auto var(--edge); width: min(44%, 42rem); background: transparent }
+  .still-right .page-home .footer { margin-inline: var(--edge) auto }
+  .page-home .footer .wrap { width: 100% }
+  .page-home .footline, .page-home .fineprint { flex-direction: column; align-items: flex-start; gap: .65rem }
+}
 @media (max-height: 36rem) and (min-width: 47.51rem) {
-  .hero-inner { padding-top: calc(var(--header) + 1.5rem); gap: 1.15rem; padding-bottom: 1.5rem }
-  .hero .display { font-size: min(6vw, 11svh) }
+  .sculpture { width: min(50vw, 64svh); top: calc(50% + 2.1rem) }
+  .hero-inner { padding-top: calc(var(--header) + .9rem); gap: .85rem; padding-bottom: 1rem }
+  .hero .display { font-size: min(6vw, 10svh); margin-block: .28em }
+  .hero .motto { font-size: 1.1rem }
+  .founder-card { padding: .48rem .8rem }
   .founder-art { display: none }
 }
 @media print {
-  #artwork, .hero-edge, .story svg, .story .btn, .text-link { display: none !important }
+  .passage, #artwork, .hero-edge, .story svg, .story .btn, .text-link { display: none !important }
   .story *, .story { color: black !important; text-shadow: none; background: none; opacity: 1 !important; transform: none !important; transition: none !important }
   .story-scene, .story .hero-inner, .story .chapter-body, .story .interlude { display: block; min-height: 0; padding: 0; margin: 1em 0; width: 100%; max-width: none }
   .story h1, .story h2 { font-size: 24pt }

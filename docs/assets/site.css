@@ -34,6 +34,8 @@
   --accent: #ffd399;
   --rust: #ffdda9;
   --paper: #031117;
+  --sky: url("art/air.webp");
+  --sky-small: url("art/air-sm.webp");
   --sheet: #10272f;
   --rule: #f4f9ff38;
   --focus: #ffce83;
@@ -161,14 +163,15 @@ strong { font-weight: 640 }
 
 /* The public opening poster and the first chapter share the same art direction. */
 .cover { position: relative; isolation: isolate; min-height: 100svh; overflow: hidden }
-.cover-art, .cover-art::after { position: absolute; inset: 0 }
 .cover-art {
-  z-index: -1; background: var(--paper) url("art/thought.webp") calc(43% + 7.5vw) 32% / cover no-repeat;
-  mask-image: linear-gradient(90deg, transparent 7.5%, black 25%);
+  position: absolute; inset: 0; z-index: -1;
+  background: var(--sky) 2% center / max(150%, 149svh) auto no-repeat;
 }
 .cover-art::after {
-  content: ""; background: linear-gradient(90deg,#00090e66,transparent 68%),
-    linear-gradient(0deg,#000b10ae,transparent 58%,#00090d38);
+  content: ""; position: absolute; width: min(54vw, 82svh, 62rem); aspect-ratio: 1;
+  left: calc(50% + min(23vw, 26rem)); top: 53%; transform: translate(-50%, -50%);
+  background: url("art/question.webp") center / contain no-repeat;
+  mix-blend-mode: screen;
 }
 .opening-mark { padding-block: 1.7rem; font-size: 2.2rem; border-bottom: 1px solid var(--rule) }
 .cover .wrap { min-height: 100svh; display: flex; flex-direction: column }
@@ -193,7 +196,6 @@ strong { font-weight: 640 }
 .date-split { width: 2em; height: 1px; background: #fff9 }
 .founder-name, .motto { color: #f2f6f7; font-size: clamp(1.3rem, 1.79vw, 2rem); line-height: 1.35; letter-spacing: -.026em }
 .founder-name { margin-top: 1.8rem }
-.founder-art { --portrait: url("art/flight-sm.webp") }
 
 /* Interior pages */
 .open body:not(.page-home)::before {
@@ -246,11 +248,12 @@ strong { font-weight: 640 }
 @media (max-width: 47.5rem) {
   :root { --edge: min(6vw, 2.6rem) }
   .opening-mark { font-size: 1.95rem; padding-block: 1rem }
-  .cover-art {
-    background-image: url("art/thought-sm.webp"); mask-image: none; background-position: 60.5% top; background-size: auto max(62svh, 78vw);
+  .cover-art { background: linear-gradient(transparent 40%, #031117ce), var(--sky-small) center / cover no-repeat }
+  .cover-art::after {
+    width: min(86vw, 42svh); background-image: url("art/question-sm.webp");
+    left: 50%; top: 5.75rem; transform: translateX(-50%);
   }
-  .cover-art::after { background: linear-gradient(0deg,#021016 0%,#021016 38%,#02101688 52%,transparent 73%,#020d1336 100%) }
-  .cover-body { padding-block: 35svh 10svh }
+  .cover-body { padding-block: calc(min(86vw, 42svh) + 2.33rem) 8svh }
   .date-badge { font-size: clamp(.64rem, 2.4vw, .79rem); gap: .7em; letter-spacing: .11em }
   .display { font-size: min(13.16vw, 5.2rem); letter-spacing: -.072em; margin-block: .46em .39em }
   .founder-name, .motto { font-size: clamp(1.13rem, 4.55vw, 1.45rem) }

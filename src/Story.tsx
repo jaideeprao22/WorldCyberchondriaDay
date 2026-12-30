@@ -6,7 +6,6 @@ import {
 } from 'lucide-react'
 
 const personal = 'https://jaideeprao.com/'
-const artwork = ['thought', 'loop', 'note', 'shared', 'learn', 'flight'] as const
 
 // Concentric loops passing through a common centre, echoed by the luminous fibre.
 function Emblem() {
@@ -106,16 +105,16 @@ export function renderOpening() {
 
 function ScrollArtwork() {
   return <div id="artwork" className="fixed inset-0 pointer-events-none overflow-hidden" aria-hidden="true">
-    {artwork.map((name, index) =>
-      <div key={name} className={`frame frame-${name}`} data-art={name}>
-        {index === 0
-          ? <picture><source media="(max-width: 47.5rem)" srcSet="./assets/art/thought-sm.webp"/>
-              <img src="./assets/art/thought.webp" alt="" fetchPriority="high" width="1672" height="941" /></picture>
-          : <img data-file={name} decoding="async" width="1672" height="941" alt="" />}
-      </div>
-    )}
-    <canvas id="filaments" className="absolute inset-0 h-full w-full"></canvas>
-    <div className="vignette absolute inset-0"/>
+    <div className="atmosphere"/>
+    <div className="sculpture">
+      <picture>
+        <source media="(max-width: 47.5rem)" srcSet="./assets/art/question-sm.webp" />
+        <img src="./assets/art/question.webp" alt="" fetchPriority="high" width="1024" height="1024" />
+      </picture>
+      <video id="sequence" width="1024" height="1024" muted playsInline disablePictureInPicture
+        tabIndex={-1} preload="auto" data-film="./assets/art/sequence.mp4"
+        data-compact="./assets/art/sequence-sm.mp4" />
+    </div>
   </div>
 }
 
@@ -133,7 +132,7 @@ function Hero() {
           <span>Scroll to explore</span>
         </a>
         <a href="#why" className="founder-card frost flex items-center">
-          <span className="founder-art" aria-hidden="true" />
+          <img className="founder-art" src="./assets/art/emblem-sm.webp" width="64" height="64" alt="" />
           <span className="founder-text"><small>Founded by</small>Dr. Jaideep Rao M.</span>
           <ArrowUpRight aria-hidden="true" size={19}/>
         </a>
@@ -164,7 +163,7 @@ function Details({label, children, id}: {label: string, children: React.ReactNod
 }
 
 function Meaning() {
-  return <section className="story-scene chapter right" id="meaning">
+  return <section className="story-scene chapter" id="meaning">
     <div className="wrap">
       <div className="chapter-body">
         <Intro label="About the day">What is <span>cyberchondria?</span></Intro>
@@ -215,7 +214,7 @@ const groups = [
   ['Doctors and nurses', 'Ask one more question', 'Ask worried patients, “What did you read online about this?” Then you can clear up the fear in the same visit.']
 ]
 function Together() {
-  return <section className="story-scene chapter right" id="helps">
+  return <section className="story-scene chapter" id="helps">
     <div className="wrap">
       <div className="chapter-body">
         <Intro label="Who it helps">Something for each of us to do.</Intro>
@@ -265,7 +264,7 @@ function Classroom() {
 }
 
 function Founder({sources}: {sources:string}) {
-  return <section className="story-scene chapter right origin" id="why">
+  return <section className="story-scene chapter origin" id="why">
     <div className="wrap">
       <div className="chapter-body">
         <Intro label="Why I started it">What 100 students told us.</Intro>
@@ -298,7 +297,8 @@ export function renderHome(sources: string) {
     <ScrollArtwork/>
     <main id="main" className="story relative" tabIndex={-1}>
       <Hero/>
-      <div className="interlude wrap flex items-center justify-center">
+      <div className="passage" aria-hidden="true"/>
+      <div className="interlude wrap flex items-center">
         <div className="rise">
           <p>A day to stop searching the same health worry again and again, and take it to someone who can help.</p>
           <p className="first-observed">The World’s First Awareness Day for Cyberchondria <small>(to our knowledge, December 2026)</small></p>

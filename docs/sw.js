@@ -1,19 +1,17 @@
 // Cache only public resources and clean, query-free site routes.
-const VERSION = "08a51ac3b7ab6f8d"
+const VERSION = "e97c493f8eae68c5"
 const FILES = [
   "",
+  "assets/art/air-sm.webp",
+  "assets/art/air.webp",
+  "assets/art/emblem-sm.webp",
   "assets/art/flight-sm.webp",
-  "assets/art/flight.webp",
   "assets/art/learn-sm.webp",
-  "assets/art/learn.webp",
   "assets/art/loop-sm.webp",
-  "assets/art/loop.webp",
   "assets/art/note-sm.webp",
-  "assets/art/note.webp",
+  "assets/art/question-sm.webp",
+  "assets/art/question.webp",
   "assets/art/shared-sm.webp",
-  "assets/art/shared.webp",
-  "assets/art/thought-sm.webp",
-  "assets/art/thought.webp",
   "assets/class.css",
   "assets/class.js",
   "assets/fonts/dm-sans.woff2",
