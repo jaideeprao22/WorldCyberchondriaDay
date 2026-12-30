@@ -1,3 +1,9 @@
+// Finish in three screens even when a reader expands the details below.
+export function filmProgress(scroll: number, viewport: number, distance: number) {
+  const length = Math.max(1, Math.min(viewport * 3, distance))
+  return Math.max(0, Math.min(1, scroll / length))
+}
+
 // Travel 12% of the remaining distance at 60 Hz. Catch up over up to
 // four steps on slower displays without jumping straight to the end.
 export function advanceScroll(current: number, target: number, elapsed = 1000 / 60) {

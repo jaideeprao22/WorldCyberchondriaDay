@@ -57,6 +57,7 @@ test('every page, stylesheet, script, image and fragment resolves under a projec
       }
     }
   }
+  assert.match(home, /class="hero-copy">.*?Celebrated every year on 31 Dec<\/p><h1/)
   assert.equal((home.match(/class="story-scene /g) || []).length, 6)
   assert.equal((home.match(/<video /g) || []).length, 1)
   const video = home.match(/<video [^>]+>/)[0]
@@ -118,6 +119,22 @@ test('the mobile and desktop films have the same duration and frequent seek poin
     return mp4.length
   })
   assert.ok(sizes[1] < sizes[0])
+})
+
+test('the full film takes at most three screens, regardless of expanded sections', async () => {
+  const { filmProgress } = await tsImport('../src/player.ts', import.meta.url)
+  for (const height of [568, 844, 900, 1080]) {
+    for (const total of [height * 5, height * 8]) {
+      assert.equal(filmProgress(-25, height, total), 0)
+      assert.equal(filmProgress(0, height, total), 0)
+      assert.equal(filmProgress(height / 2, height, total), 1 / 6)
+      assert.equal(filmProgress(1.5 * height, height, total), .5)
+      assert.equal(filmProgress(3 * height, height, total), 1)
+      assert.equal(filmProgress(total, height, total), 1)
+    }
+  }
+  assert.equal(filmProgress(900, 1200, 1800), .5)
+  assert.equal(filmProgress(1800, 1200, 1800), 1)
 })
 
 test('large scroll jumps still pass through intermediate poses at different refresh rates', async () => {

@@ -1,5 +1,5 @@
 import './home.css'
-import { advanceScroll, makePlayer } from './player'
+import { advanceScroll, filmProgress, makePlayer } from './player'
 
 const clamp = (v: number) => Math.min(1, Math.max(0, v))
 const smooth = (v: number) => v * v * (3 - 2 * v)
@@ -33,7 +33,7 @@ document.addEventListener('site-open', () => {
   const art = document.querySelector<HTMLElement>('#artwork')!
   const passage = document.querySelector<HTMLElement>('.passage')!
   const title = document.querySelector<HTMLElement>('.hero-copy')!
-  const credit = document.querySelector<HTMLElement>('.founder-card')!
+  const heroLinks = document.querySelector<HTMLElement>('.hero-edge')!
   const footer = document.querySelector<HTMLElement>('.footer')!
   const button = document.querySelector<HTMLButtonElement>('#motion')!
   const reduced = matchMedia('(prefers-reduced-motion: reduce)')
@@ -50,8 +50,8 @@ document.addEventListener('site-open', () => {
     const viewport = window.innerHeight
     distance = Math.max(1, root.scrollHeight - viewport)
     const gap = passage.getBoundingClientRect()
-    start = Math.max(0, window.scrollY + gap.top - .74 * viewport)
-    length = Math.max(1, gap.height + .31 * viewport)
+    start = Math.max(0, window.scrollY + gap.top - .77 * viewport)
+    length = Math.max(1, gap.height + .22 * viewport)
     titleTop = title.getBoundingClientRect().top + window.scrollY
     end = distance - footer.offsetHeight
     y = window.scrollY
@@ -63,11 +63,11 @@ document.addEventListener('site-open', () => {
     const progress = clamp(y / distance)
     if (progress === previous) return
     previous = progress
-    player.position(progress)
+    player.position(filmProgress(y, window.innerHeight, distance))
     if (paused) return
     // Keep layout close to the visible text when the scrollbar jumps.
     // The film still moves through the intermediate poses in both directions.
-    const margin = window.innerHeight * .18
+    const margin = window.innerHeight * .02
     const camera = Math.max(window.scrollY - margin, Math.min(window.scrollY + margin, y))
     const trim = Math.min(window.innerHeight * .46, Math.max(0, camera - end))
     art.style.setProperty('--footer', trim + 'px')
@@ -76,8 +76,8 @@ document.addEventListener('site-open', () => {
     // The camera crosses once in the open space after the title. On a
     // narrow display, the sculpture stays above the scrolling text.
     const fade = smooth(clamp((camera - start + window.innerHeight * .22) / (window.innerHeight * .18)))
-    credit.style.setProperty('--opacity', String(1 - fade))
-    credit.classList.toggle('departed', fade === 1)
+    heroLinks.style.setProperty('--opacity', String(1 - fade))
+    heroLinks.classList.toggle('departed', fade === 1)
     crossing = smooth(clamp((camera - start) / length))
     art.style.setProperty('--crossing', String(crossing))
     art.style.setProperty('--centre', String(Math.sin(Math.PI * crossing)))

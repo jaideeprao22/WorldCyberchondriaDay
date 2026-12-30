@@ -84,7 +84,7 @@ function Title() {
 }
 
 function DateBadge({before = false}) {
-  return <p className="date-badge"><i aria-hidden="true" />{before ? 'Opens on 31 December 2026' : <><span>31 December</span><span className="date-split" aria-hidden="true"/><span>Every year</span></>}</p>
+  return <p className="date-badge"><i aria-hidden="true" />{before ? 'Opens on 31 December 2026' : 'Celebrated every year on 31 Dec'}</p>
 }
 
 export function renderOpening() {

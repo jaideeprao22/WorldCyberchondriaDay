@@ -189,11 +189,9 @@ strong { font-weight: 640 }
   backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); background-color: #e3f6ff14;
   font: 510 clamp(.71rem, .83vw, .87rem)/1.25 var(--mono); letter-spacing: .135em; text-transform: uppercase;
 }
-.date-badge span:not(.date-split) { display: inline-block }
 .date-badge i {
   background: #ffda9e; width: .55em; height: .55em; border-radius: 50%; flex: none; box-shadow: 0 0 .8em #ffd381a1;
 }
-.date-split { width: 2em; height: 1px; background: #fff9 }
 .founder-name, .motto { color: #f2f6f7; font-size: clamp(1.3rem, 1.79vw, 2rem); line-height: 1.35; letter-spacing: -.026em }
 .founder-name { margin-top: 1.8rem }
 
@@ -282,9 +280,7 @@ strong { font-weight: 640 }
 @media screen {
   .cover, .hero-inner { container: title / inline-size }
   @container title (max-width: 17rem) {
-    .date-badge { max-width: 100%; padding: .55em .8em; display: flex; gap: .4em; flex-wrap: wrap; width: fit-content; overflow-wrap: normal }
-    .date-badge .date-split { display: none }
-    .date-badge span:last-child { flex-basis: 100%; padding-inline-start: .95em }
+    .date-badge { max-width: 100%; padding: .55em .8em; display: flex; gap: .4em; width: fit-content; text-wrap: balance }
     .motto, .founder-name { text-wrap: balance }
   }
 }
