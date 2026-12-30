@@ -1,9 +1,10 @@
-// Build the static pages with Node.js. No packages or server are required.
+// The QR code is drawn at build time. The published site requires no runtime.
 import { readFileSync, writeFileSync, existsSync, mkdirSync, cpSync, readdirSync } from 'node:fs'
 import { createHash } from 'node:crypto'
 import { fileURLToPath } from 'node:url'
 import { layout } from './src/layout.mjs'
 import { icon } from './src/icons.mjs'
+import { sheets, choices, qrCode } from './src/sheets.mjs'
 
 process.chdir(fileURLToPath(new URL('.', import.meta.url)))
 const { address } = JSON.parse(readFileSync('site.json', 'utf8'))
@@ -20,17 +21,21 @@ const pages = [
   ['home', 'World Cyberchondria Day', '31 December every year. Write down one health worry and take it to a doctor or health worker in the first week of January.'],
   ['note', 'My note for the doctor', 'Write one health worry and one question for a doctor or health worker. Your answers stay on this device.'],
   ['class', 'Pause, Check, Ask', 'A five-minute, teacher-led class activity. Use one shared example and keep students’ health worries private.'],
+  ['print', 'Print kit', 'A4 posters, a clinic notice, question slips and a worksheet and teacher’s guide for Pause, Check, Ask.'],
   ['privacy', 'Privacy', 'How this site keeps your notes on your device.']
 ].map(([key, title, description]) => ({
   key, title, description, path: key === 'home' ? '' : key + '/'
 }))
 
+writeFileSync(out + '/assets/visit.svg', qrCode(site.href))
 const manifest = []
 for (const page of pages) {
   const root = page.path ? '../' : './'
   const has = ext => existsSync('docs/assets/' + page.key + '.' + ext)
   const content = readFileSync(`src/${page.key}.html`, 'utf8')
   const html = layout({ page, pages, root, site, content, preview, has })
+    .replace('{{sheetChoices}}', choices)
+    .replace('{{sheets}}', sheets)
     .replaceAll(/{{icon:(\w+)}}/g, (_, name) => icon(name))
     .replaceAll('{{address}}', site.href)
     .replaceAll('{{displayAddress}}', site.host + site.pathname.replace(/\/$/, ''))

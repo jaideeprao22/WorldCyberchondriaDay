@@ -1,5 +1,5 @@
 // Cache only immutable public resources and clean, query-free site routes.
-const VERSION = "c9a8e497b94dce0a"
+const VERSION = "4fd3462cadade2a9"
 const FILES = [
   "",
   "assets/class.css",
@@ -17,9 +17,13 @@ const FILES = [
   "assets/note.css",
   "assets/note.js",
   "assets/open.js",
+  "assets/print.css",
+  "assets/print.js",
   "assets/site.css",
+  "assets/visit.svg",
   "class/",
   "note/",
+  "print/",
   "privacy/"
 ]
 const scope = self.registration.scope

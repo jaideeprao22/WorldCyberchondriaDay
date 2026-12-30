@@ -1,0 +1,26 @@
+<main class="wrap tool-page print-kit" id="main" tabindex="-1">
+  <div class="print-options">
+    <p class="eyeline">{{icon:print}} A4 resources</p>
+    <h1>Print kit<span class="stop">.</span></h1>
+    <p class="print-info">Choose a sheet. Print on A4 or select <strong>Save as PDF</strong> in the print window. Use actual size and turn off headers and footers.</p>
+    <div class="sheet-options" role="group" aria-label="Choose a sheet to preview">
+      {{sheetChoices}}
+    </div>
+    <div class="actions">
+      <button type="button" id="print-one" class="btn dark">{{icon:print}} Print this sheet</button>
+      <button type="button" id="print-all" class="btn outline">Print all 5</button>
+    </div>
+    <p class="sr-only" id="sheet-status" role="status"></p>
+  </div>
+  <div id="preview-pane">
+    <div class="preview-label">
+      <h2 id="preview-heading">College poster</h2>
+      <button class="clean" type="button" id="enlarge" aria-pressed="false">{{icon:expand}}{{icon:collapse}}<span>Enlarge</span></button>
+    </div>
+    <div class="preview-window" role="region" aria-label="A4 print preview" tabindex="0">
+      <div id="sheets">
+        {{sheets}}
+      </div>
+    </div>
+  </div>
+</main>

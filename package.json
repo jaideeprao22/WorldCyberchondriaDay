@@ -1,0 +1,11 @@
+{
+  "name": "world-cyberchondria-day",
+  "private": true,
+  "scripts": {
+    "build": "node build.mjs",
+    "preview:build": "node build.mjs --preview"
+  },
+  "devDependencies": {
+    "qrcode-generator": "2.0.4"
+  }
+}
