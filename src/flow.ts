@@ -87,8 +87,9 @@ document.addEventListener('site-open', () => {
   function step(time: number) {
     tick = 0
     const target = window.scrollY
-    y = paused ? target : advanceScroll(y, target, time - last)
-    last = time
+    // Only count time between frames of an active scroll gesture.
+    y = paused ? target : advanceScroll(y, target, last ? time - last : undefined)
+    last = y === target ? 0 : time
     if (y !== target) requestPaint()
     paint()
   }

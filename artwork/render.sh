@@ -36,3 +36,13 @@ encode_film() {
 }
 encode_film 864 26 sequence
 encode_film 480 26 sequence-sm
+
+# Include the first and last poses in the 101-frame, 11-column WebP sheet.
+# Browsers can draw a tile directly even if video decoding is unavailable.
+encode_frames() {
+  ffmpeg -nostdin -v error -y -framerate 30 -i "$out/frames/%04d.ppm" \
+    -filter_threads 2 -vf "select='not(mod(n,3))',scale=$1:$1:flags=lanczos,tile=11x10:nb_frames=101" \
+    -frames:v 1 -c:v libwebp -quality "$2" -compression_level 5 "$out/art/$3.webp"
+}
+encode_frames 352 81 frames
+encode_frames 192 72 frames-sm

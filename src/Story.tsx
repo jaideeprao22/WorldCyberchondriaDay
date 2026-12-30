@@ -111,6 +111,7 @@ function ScrollArtwork() {
         <source media="(max-width: 47.5rem)" srcSet="./assets/art/question-sm.webp" />
         <img src="./assets/art/question.webp" alt="" fetchPriority="high" width="1024" height="1024" />
       </picture>
+      <canvas data-frames="./assets/art/frames.webp" data-small-frames="./assets/art/frames-sm.webp" />
       <video id="sequence" width="1024" height="1024" muted playsInline disablePictureInPicture
         tabIndex={-1} preload="auto" data-film="./assets/art/sequence.mp4"
         data-compact="./assets/art/sequence-sm.mp4" />

@@ -1,11 +1,13 @@
 // Cache only public resources and clean, query-free site routes.
-const VERSION = "e97c493f8eae68c5"
+const VERSION = "035ca6c9c7df31ad"
 const FILES = [
   "",
   "assets/art/air-sm.webp",
   "assets/art/air.webp",
   "assets/art/emblem-sm.webp",
   "assets/art/flight-sm.webp",
+  "assets/art/frames-sm.webp",
+  "assets/art/frames.webp",
   "assets/art/learn-sm.webp",
   "assets/art/loop-sm.webp",
   "assets/art/note-sm.webp",
@@ -51,7 +53,7 @@ self.addEventListener('install', event => {
   event.waitUntil((async () => {
     const cache = await caches.open(nameOfCache)
     await cache.addAll(essentials.map(url => new Request(url, {
-      cache: 'no-cache', credentials: 'omit', referrerPolicy: 'no-referrer'
+      cache: 'no-cache', mode: 'same-origin', credentials: 'same-origin', referrerPolicy: 'no-referrer'
     })))
     await self.skipWaiting()
   })())

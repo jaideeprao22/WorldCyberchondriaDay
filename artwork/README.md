@@ -10,6 +10,6 @@ The optional renderer uses a C++17 compiler with OpenMP, Embree 4 development fi
 
 - [sculpture.cpp](sculpture.cpp) defines the seven poses in `shape`. The function `sculpture` moves each strand between them in three dimensions. The renderer traces light, shadows and reflections in each frame.
 - [sky.cpp](sky.cpp) draws the wider atmospheric background separately. This lets the film fit both portrait and landscape screens without clipping the figure.
-- [render.sh](render.sh) encodes two sizes of the same 301 frames. Run it with `--encode-only` to reuse existing frames.
+- [render.sh](render.sh) encodes two sizes of the same 301 frames. It also packs every third frame into two sizes of a WebP image, with 11 frames per row. These are used for offline visits and when video is unavailable. Run it with `--encode-only` to reuse existing frames.
 
 Check both directions of travel, the framing at each screen size, and the originality of any new artwork before replacing the corresponding files in `docs/assets/art`. After a change, rebuild and run the tests in the project README.

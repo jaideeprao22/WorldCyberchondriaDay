@@ -21,11 +21,11 @@
   transform: translate3d(calc(-50% + var(--shift)), calc(-50% - 3.3svh + var(--crossing) * 6.6svh + var(--centre) * 3svh - var(--footer) / 2), 0)
     scale(calc((1 + .074 * var(--centre) + .055 * var(--crossing)) * var(--fit)));
 }
-.sculpture video, .sculpture img, .sculpture picture {
+.sculpture video, .sculpture canvas, .sculpture img, .sculpture picture {
   position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; display: block;
 }
-.sculpture video, .decoded .sculpture picture { visibility: hidden }
-.decoded .sculpture video { visibility: visible }
+.sculpture video, .sculpture canvas, .decoded .sculpture picture, .framed .sculpture picture { visibility: hidden }
+.decoded .sculpture video, .framed .sculpture canvas { visibility: visible }
 .show-passage .passage { height: 80vh; height: 80svh }
 .still #artwork { --crossing: 1 !important; --centre: 0 !important }
 .still-right #artwork { --crossing: 0 !important }

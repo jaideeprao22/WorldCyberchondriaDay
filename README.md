@@ -36,11 +36,11 @@ npm test
 
 React and Tailwind run during the build. The browser receives static HTML, CSS and JavaScript, with locally served images and fonts. The home page scrolls through one silent 3D film. The same strands form a question mark, unwind into loops and gather around the gold centre of the WCD emblem. Scrolling backwards retraces the motion. The film stays paused when scrolling stops. The motion control and the system reduced-motion preference let visitors turn off the effect.
 
-Both resolutions of the film are ready to serve. The [artwork source](artwork) is only needed to change the sculpture or render new footage.
+The film and its initial byte request use the same host session as the page so private previews can serve both. If the browser cannot seek the video, the player draws from a sheet of 101 frames of the same animation. The [artwork source](artwork) is only needed to change the sculpture or render new footage.
 
 ## Privacy and offline use
 
-The classroom activity runs locally after loading. On HTTPS or localhost, a service worker also caches the public pages and compact artwork for offline visits. Load the site once and let it finish preparing the cache before disconnecting. Offline visits use the opening illustration so the site can cache the activities without downloading the film.
+The classroom activity runs locally after loading. On HTTPS or localhost, a service worker also caches the public pages and compact artwork for offline visits. Load the site once and let it finish preparing the cache before disconnecting. Offline visits can use a compact set of frames without downloading the film.
 
 Note answers live in memory in the current tab and are cleared on exit or reload. Copy, printing and sharing are initiated by the visitor. The calendar export omits the answers. There are no analytics, advertising, accounts or site cookies.
 

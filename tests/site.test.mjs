@@ -38,7 +38,7 @@ test('the launch screen precedes the inert site on every public page', () => {
 test('every page, stylesheet, script, image and fragment resolves under a project path', () => {
   const root = new URL('https://example.org/project/')
   for (const [route, html] of pages) {
-    for (const [, attr, value] of html.matchAll(/\b(href|src|srcset|data-film|data-compact)="([^"]+)"/g)) {
+    for (const [, attr, value] of html.matchAll(/\b(href|src|srcset|data-film|data-compact|data-frames|data-small-frames)="([^"]+)"/g)) {
       if (value.startsWith('data:image/')) continue
       if (/^(https:|tel:)/.test(value)) {
         assert.equal(attr, 'href', 'Only links may go off site')
@@ -64,6 +64,31 @@ test('every page, stylesheet, script, image and fragment resolves under a projec
   assert.match(video, /playsinline/i)
   assert.doesNotMatch(video, /autoplay|loop|https?:/i)
   assert.ok(home.includes('class="passage"'))
+})
+
+test('the media probe and offline requests retain access to a private preview', async () => {
+  const { filmRequest } = await tsImport('../src/player.ts', import.meta.url)
+  const probe = filmRequest(new URL('assets/art/sequence.mp4', base).href)
+  assert.equal(probe.mode, 'same-origin')
+  assert.equal(probe.credentials, 'same-origin')
+  assert.equal(probe.headers.get('Range'), 'bytes=0-0')
+  assert.match(text('sw.js'), /credentials: 'same-origin'/)
+})
+
+test('the fallback sheets include all 101 tiles and a small offline version', () => {
+  const sheets = [...home.matchAll(/data-(?:small-)?frames="([^"]+\.webp)"/g)]
+  assert.equal(sheets.length, 2)
+  const sizes = sheets.map(([, path]) => {
+    const bytes = readFileSync(new URL(path, output))
+    assert.equal(bytes.toString('ascii', 8, 16), 'WEBPVP8X')
+    const width = bytes.readUIntLE(24, 3) + 1
+    const height = bytes.readUIntLE(27, 3) + 1
+    assert.equal(width / 11, height / 10)
+    assert.ok(width <= 4096 && height <= 4096)
+    assert.ok(text('sw.js').includes(path.slice(2)))
+    return bytes.length
+  })
+  assert.ok(sizes[1] < sizes[0])
 })
 
 test('the mobile and desktop films have the same duration and frequent seek points', () => {
@@ -99,11 +124,15 @@ test('large scroll jumps still pass through intermediate poses at different refr
   const { advanceScroll } = await tsImport('../src/player.ts', import.meta.url)
   const distance = 9200
   for (const [from, to] of [[0, distance], [distance, 0]]) {
-    const next = advanceScroll(from, to, 2000)
+    const next = advanceScroll(from, to)
     assert.ok(Math.abs(next - (from + (to - from) * .12)) < .001)
     let y = from
     for (let i = 0; i < 2; i++) y = advanceScroll(y, to, 1000 / 120)
     assert.ok(Math.abs(y - next) < .001)
+    const slow = advanceScroll(from, to, 1000 / 15)
+    for (let i = 0; i < 3; i++) y = advanceScroll(y, to, 1000 / 60)
+    assert.ok(Math.abs(y - slow) < .001)
+    assert.equal(advanceScroll(from, to, 250), slow)
     for (let i = 0; i < 120; i++) y = advanceScroll(y, to, 1000 / 60)
     assert.equal(y, to)
   }
@@ -153,6 +182,29 @@ test('a late decode lands on the latest requested frame in either direction', as
   movie.decoded()
   movie.decoded()
   assert.deepEqual(targets, [270, 150, 300, 75, 0])
+})
+
+test('an ignored seek gets one correction without a retry loop', async () => {
+  const { videoTimeline } = await tsImport('../src/player.ts', import.meta.url)
+  let seconds = 0
+  const targets = []
+  class Movie extends EventTarget {
+    duration = 301 / 30
+    seeking = false
+    get currentTime() { return seconds }
+    set currentTime(value) { targets.push(value) }
+  }
+  const movie = new Movie()
+  const timeline = videoTimeline(movie)
+  timeline.enable(true)
+  timeline.position(1)
+  seconds = 9.975
+  for (let i = 0; i < 5; i++) movie.dispatchEvent(new Event('seeked'))
+  assert.equal(targets.length, 2)
+  assert.equal(targets[0], targets[1])
+  assert.equal(Math.floor(targets[1] * 30), 300)
+  timeline.position(.5)
+  assert.equal(targets.length, 3)
 })
 
 test('canonical addresses, QR code, sharing image and sitemap use the same domain', () => {

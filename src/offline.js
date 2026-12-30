@@ -15,7 +15,7 @@ self.addEventListener('install', event => {
   event.waitUntil((async () => {
     const cache = await caches.open(nameOfCache)
     await cache.addAll(essentials.map(url => new Request(url, {
-      cache: 'no-cache', credentials: 'omit', referrerPolicy: 'no-referrer'
+      cache: 'no-cache', mode: 'same-origin', credentials: 'same-origin', referrerPolicy: 'no-referrer'
     })))
     await self.skipWaiting()
   })())
