@@ -31,9 +31,9 @@ const credit = `<div class="sheet-credit">
   <img src="../assets/visit.svg" alt="QR code for World Cyberchondria Day">
 </div>`
 const care = `<div class="sheet-care"><strong>Some symptoms need care today.</strong>
-  See a doctor straight away if a symptom is severe or getting worse. For chest pain, trouble breathing, sudden weakness on one side of the body, heavy bleeding or fainting, call emergency services at once (112 in India).</div>`
+  See a doctor straight away if a symptom is severe or getting worse. For chest pain, trouble breathing, sudden weakness on one side of the body, heavy bleeding or fainting, call your local emergency number.</div>`
 const end = `<div class="sheet-care"><strong>Severe symptoms need care at once, without any pause.</strong>
-  For chest pain, trouble breathing, sudden weakness on one side of the body, heavy bleeding or fainting, call emergency services (112 in India).</div>`
+  For chest pain, trouble breathing, sudden weakness on one side of the body, heavy bleeding or fainting, call your local emergency number.</div>`
 const example = '“I have a headache, and a website says it could be a brain tumour.”'
 // The final paper bird rendered as fine lines for black-and-white printers.
 const bird = `<svg class="paper-bird" viewBox="0 0 150 165" aria-hidden="true" fill="none" stroke-linejoin="round">

@@ -5,7 +5,7 @@
   let reminder
 
   function showDeclaration() {
-    const doi = 'https://doi.org/10.5281/zenodo.25775018'
+    const doi = 'https://doi.org/10.5281/zenodo.25820334'
     for (const placeholder of document.querySelectorAll('[data-declaration]')) {
       const link = document.createElement('a')
       link.href = doi

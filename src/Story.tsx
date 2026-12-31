@@ -143,7 +143,7 @@ function Hero() {
 }
 
 function Declaration({full = false}) {
-  return <p className="declaration" data-declaration={full ? 'Founding declaration on Zenodo · doi.org/10.5281/zenodo.25775018' : 'Founding declaration'}>
+  return <p className="declaration" data-declaration={full ? 'Read the founding declaration on Zenodo: doi.org/10.5281/zenodo.25820334' : 'Founding declaration'}>
     Founding declaration: published on 31 December 2026
   </p>
 }
@@ -172,14 +172,14 @@ function Meaning() {
   return <section className="story-scene chapter" id="meaning">
     <div className="wrap">
       <div className="chapter-body">
-        <Intro label="About the day">What is <span>cyberchondria?</span></Intro>
+        <Intro label="What it means">What is <span>cyberchondria?</span></Intro>
         <p className="lead rise">Cyberchondria is searching online about health again and again, in a way that leaves you more worried <Citation n={1}/>.</p>
         <div className="rise">
           <Details id="help" label="How it happens and where to get help">
             <p>You look up a headache, read about a brain tumour, and keep searching for a page that will calm you down.</p>
             <p>Looking up health information is useful, and most people who do it never develop cyberchondria <Citation n={1}/>. It is closely linked with health anxiety <Citation n={2}/>, which means worrying so much about illness that the worry starts to take over your life <Citation n={3}/>.</p>
-            <h3>Help is available</h3>
-            <p>In a trial of 82 people with severe health anxiety, those given an online course of talking therapy (cognitive behavioural therapy) improved more in their cyberchondria than a comparison group <Citation n={4}/>. If health worries are stopping you from living normally, tell a doctor. In India you can also call Tele MANAS, the government’s free mental health helpline, on 14416 at any hour <Citation n={5}/>.</p>
+            <h3>Help is available.</h3>
+            <p>In a trial of 82 people with severe health anxiety, those given an online course of talking therapy (cognitive behavioural therapy) improved more in their cyberchondria than a comparison group <Citation n={4}/>. If health worries are stopping you from living normally, tell a doctor.</p>
             <a className="text-link" href="#action">One action for 31 December <ArrowDown size={18} aria-hidden="true"/></a>
           </Details>
         </div>
@@ -197,7 +197,7 @@ function TakeAction() {
           <p className="lead">In the first week of January, show the note to a doctor or health worker.</p>
           <a className="btn dark" href="note/"><PenLine size={18} aria-hidden="true"/> Write my note <ArrowUpRight size={17} aria-hidden="true"/></a>
         </div>
-        <p className="advisory frost rise"><CircleAlert size={21} aria-hidden="true"/><span><strong>Some symptoms need care today.</strong> See a doctor straight away if a symptom is severe or getting worse. For chest pain, trouble breathing, sudden weakness on one side of the body, heavy bleeding or fainting, call emergency services at once (112 in India).</span></p>
+        <p className="advisory frost rise"><CircleAlert size={21} aria-hidden="true"/><span><strong>Some symptoms need care today.</strong> See a doctor straight away if a symptom is severe or getting worse. For chest pain, trouble breathing, sudden weakness on one side of the body, heavy bleeding or fainting, call your local emergency number.</span></p>
       </div>
     </div>
   </section>
@@ -205,7 +205,7 @@ function TakeAction() {
 
 function SelfCheck() {
   return <Details id="self-check" label="Optional self-check · Check yourself once.">
-    <p>If you are 18 or older, PAUSE, a free app I made, has a self-check for cyberchondria. It asks 12 questions from a published scale, the CSS-12 <Citation n={6}/>.</p>
+    <p>If you are 18 or older, PAUSE, a free app I made, has a self-check for cyberchondria. It asks 12 questions from a published scale, the CSS-12 <Citation n={5}/>.</p>
     <p>The app opens in your browser. Tap <strong>Get Started</strong>, then <strong>Cyberchondria</strong>, then <strong>Start Cyberchondria Assessment</strong>. You can see your result without signing in, and your score then stays on your own device.</p>
     <p>The result is a guide, not a diagnosis. Take it to a doctor or health worker with your written note. Do the check once on the day, because checking again and again is the habit we want to leave behind.</p>
     <p><strong>Feeling unwell?</strong> The self-check cannot tell you what is causing a symptom. If a symptom is severe or getting worse, see a doctor straight away.</p>
@@ -245,7 +245,7 @@ function Classroom() {
     <p><strong>Pause · 1 minute</strong><br/>Each student writes the worry in the example as one sentence.</p>
     <p><strong>Check · 2 minutes</strong><br/>In pairs, students open one health page about headaches. They find who wrote it and when.</p>
     <p><strong>Ask · 2 minutes</strong><br/>Each student writes the question they would take to a doctor or health worker.</p>
-    <p><strong>End with this.</strong> Severe symptoms need care at once, without any pause. For chest pain, trouble breathing, sudden weakness on one side of the body, heavy bleeding or fainting, call emergency services (112 in India).</p>
+    <p><strong>End with this.</strong> Severe symptoms need care at once, without any pause. For chest pain, trouble breathing, sudden weakness on one side of the body, heavy bleeding or fainting, call your local emergency number.</p>
   </Details>
 }
 
@@ -253,7 +253,7 @@ function Join() {
   return <Details id="join" label="Join in · Observe it freely.">
     <p>A day to stop searching the same health worry again and again, and take it to someone who can help.</p>
     <p>World Cyberchondria Day is open to everyone, in every country, free of charge. You are welcome to use the name, translate this page and plan your own event. Please credit the founder and link to this page.</p>
-    <p><strong>Colleges and schools · 31 December 2027</strong><br/>Add the day to your calendar now. If you are closed on 31 December, use the last working day before it. Run the <a href="class/">five-minute class activity</a>, and let students bring their questions.</p>
+    <p><strong>Colleges and schools · 31 December 2027</strong><br/>Add the day to your calendar now. Run the <a href="class/">five-minute class activity</a>, and let students bring their questions.</p>
     <p><strong>Clinics and hospitals · 31 December 2027</strong><br/>Keep a question box in the waiting room and have a doctor answer the questions. Keep a few minutes in each visit for what the patient has read online.</p>
     <p>Tell me what you did through the <a href={personal}>contact page</a>.</p>
   </Details>
@@ -261,8 +261,10 @@ function Join() {
 
 function Founder() {
   return <Details id="why" label="Why I started it" title="What 100 students told us.">
-    <p>In January 2026, my colleagues and I asked 100 medical students in Telangana how they search for health information. We asked the same students again in April. Both times, the students who searched more often had higher cyberchondria scores <Citation n={7}/>.</p>
-    <p>This was India’s first longitudinal study of cyberchondria, one that follows the same people over time (to our knowledge, December 2026).</p>
+    <p>In January 2026, my colleagues and I asked 100 medical students in Telangana how they search for health information. We asked the same students again in April. Both times, the students who searched more often had higher cyberchondria scores <Citation n={6}/>.</p>
+    <p>This year Dr. Lalitha and I also completed a study, "Cyberchondria screening with a quantum computer: results of a pre-registered open study of 4,139 people in three countries" <Citation n={7}/>. Among 657 medical students in Peru, it found 60 of the 74 with high scores. A high score is a good reason to talk to a doctor.</p>
+    <a className="btn outline" href="https://doi.org/10.5281/zenodo.25820142" target="_blank" rel="noopener noreferrer">Read the quantum study <ArrowUpRight aria-hidden="true" size={17}/></a>
+    <p>This was India’s first longitudinal study of cyberchondria, one that follows the same people over time.</p>
     <p>In January, 81 of the 100 were already using AI tools for health information <Citation n={8}/>. They are training to be doctors. Families at home read the same pages and ask the same chatbots. I started this day for them.</p>
     <div className="signature">
       <p><strong>Dr. Jaideep Rao M.</strong>, MBBS, MD Community Medicine<br/>Founder, World Cyberchondria Day<br/>Director, Clinoble Innovations<br/>Assistant Professor, Community Medicine, MNR Medical College &amp; Hospital, Sangareddy, Telangana, India</p>
@@ -291,7 +293,7 @@ function Resources({sources}: {sources:string}) {
         </Details>
       </div>
       <div className="observance rise">
-        <p className="first-observed">The World’s First Awareness Day for Cyberchondria <small>(to our knowledge, December 2026)</small></p>
+        <p className="first-observed">The World’s First Awareness Day for Cyberchondria</p>
         <p className="first-observed">First observed 31 December 2026.</p>
         <Declaration/>
       </div>

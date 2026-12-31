@@ -15,7 +15,7 @@ test('every public route renders immediately with the declaration on its own sch
   const script = text('assets/open.js')
   assert.doesNotMatch(script, /canOpen|const opening/)
   assert.ok(script.includes('2026-12-31T12:00:00+05:30'))
-  assert.ok(script.includes('10.5281/zenodo.25775018'))
+  assert.ok(script.includes('10.5281/zenodo.25820334'))
   for (const html of pages.values()) {
     assert.doesNotMatch(html, /<html[^>]+data-preview|\{\{/)
     assert.doesNotMatch(html, /<template|Opens on 31 December|noindex/)
@@ -29,7 +29,18 @@ test('every public route renders immediately with the declaration on its own sch
     assert.match(html, /form-action 'none'/)
   }
   assert.equal((home.match(/data-declaration=/g) || []).length, 2)
-  assert.doesNotMatch(home, /href="[^"]*zenodo/)
+  assert.doesNotMatch(home, /href="[^"]*zenodo\.25820334/)
+})
+
+test('the quantum study is immediately available and cited in order', () => {
+  const url = 'https://doi.org/10.5281/zenodo.25820142'
+  const founder = home.split('id="why">')[1].split('</details>')[0]
+  assert.match(founder, /Telangana.*?<\/p><p>This year Dr. Lalitha and I/)
+  assert.ok(founder.includes('href="#source-7"'))
+  assert.ok(founder.includes('href="' + url + '" target="_blank"'))
+  assert.ok(home.split('id="source-7">')[1].split('</li>')[0].includes(url))
+  assert.deepEqual([...home.matchAll(/<li id="source-(\d+)"/g)].map(m => +m[1]), [1,2,3,4,5,6,7,8])
+  for (const html of pages.values()) assert.doesNotMatch(html, /to our knowledge|last working day|Tele MANAS|\b112\b/i)
 })
 
 test('every page, stylesheet, script, image and fragment resolves under a project path', () => {
@@ -78,7 +89,7 @@ test('the short home page keeps the definition, action and urgent advice in view
   assert.match(visible, /Write down the one health worry/)
   assert.match(visible, /href="note\/"/)
   assert.match(visible, /Some symptoms need care today\./)
-  assert.match(visible, /112 in India/)
+  assert.match(visible, /call your local emergency number/)
   assert.match(visible, /data-declaration=/)
 })
 
