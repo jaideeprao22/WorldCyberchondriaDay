@@ -1,0 +1,137 @@
+.print-kit {
+  display: grid; grid-template-columns: minmax(0, .93fr) minmax(0, 1fr); gap: 8%; align-items: start;
+  padding-top: clamp(2rem, 4vw, 4rem);
+}
+.print-options > h1 { font-size: clamp(3rem, 6vw, 6.5rem); margin: .33em 0 .3em }
+.print-options > .eyeline { color: var(--rust) }
+.print-info { max-width: 45ch; font-size: clamp(1.07rem, 1.35vw, 1.28rem); color: #e4eef1 }
+.sheet-options { margin: 2.2rem 0; border-bottom: 1px solid var(--rule) }
+.sheet-options button {
+  width: 100%; display: grid; grid-template-columns: auto 1fr auto; gap: 1.3rem; align-items: center;
+  padding: 1rem .2rem; font-size: clamp(1.05rem, 1.62vw, 1.5rem); text-align: left;
+  font-weight: 550; line-height: 1.25; border-block-start: 1px solid var(--rule); letter-spacing: -.026em;
+}
+.sheet-options button span:first-child { font: 500 .85rem var(--mono); color: var(--sub) }
+.sheet-options .icon { visibility: hidden }
+.sheet-options button[aria-pressed="true"], .sheet-options button[aria-pressed="true"] span:first-child { color: var(--rust) }
+.sheet-options button[aria-pressed="true"] .icon { visibility: visible }
+.sheet-options button:hover span:nth-child(2) { text-decoration: underline; text-underline-offset: .18em }
+.preview-label { display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding-bottom: .6rem }
+.preview-label h2 { font-size: 1.1rem; font-weight: 610; letter-spacing: -.02em; line-height: 1.3 }
+#enlarge { font-size: .96rem }
+#enlarge[aria-pressed="false"] .i-collapse, #enlarge[aria-pressed="true"] .i-expand { display: none }
+@media screen {
+  .page-print { container: page / inline-size }
+  .preview-window {
+    max-width: 100%; margin-inline: auto; width: 100%; overflow: auto;
+    background: white; box-shadow: 0 1.4rem 3rem #0002;
+  }
+  #sheets .sheet:not(.current) { display: none }
+  .enlarged .preview-window { max-height: 82svh }
+  .enlarged #sheets { min-width: max(100%, 52rem) }
+}
+@container page (max-width: 57rem) {
+  .print-kit { gap: 5% }
+  .sheet-options { margin-block: 1.5rem }
+  .sheet-options button { padding-block: .92rem; gap: .9rem }
+  .print-options .btn { padding-inline: 1.05em }
+}
+@container page (max-width: 47.5rem) {
+  .print-kit { grid-template-columns: 100%; gap: 2.1rem }
+  .print-options > h1 { margin: .23em 0 .32em }
+  .print-info { font-size: 1rem }
+  .print-options .btn { padding-inline: 1.2em; font-size: .97rem; min-height: 3.1rem }
+  .preview-label { flex-wrap: wrap; gap: .4rem }
+}
+
+@container page (max-width: 20rem) {
+  .print-options > h1 { font-size: 1.95rem }
+  .sheet-options button { gap: .4rem; grid-template-columns: 1fr auto }
+  .sheet-options button span:first-child { display: none }
+  .print-options .btn { padding-inline: .65em; font-size: .85rem }
+}
+/* Every sheet shares a 210 mm wide coordinate system with its screen preview. */
+#sheets {
+  width: 100%; container-type: inline-size; color-scheme: light; color: #0b1e25;
+  --print-accent: #075565; --sans: Onscreen, Arial, sans-serif;
+  --mono: Terminal, monospace; --serif: Printed, Georgia, serif;
+}
+.sheet em { font: italic 400 1.04em/1 var(--serif) }
+.sheet {
+  width: 100%; height: 141.16cqw; padding: 6.1cqw 6.65cqw 4.6cqw;
+  display: flex; flex-direction: column; justify-content: space-between; align-items: stretch;
+  background-color: white; font: 460 2.66cqw/1.35 var(--sans); letter-spacing: -.017em;
+  -webkit-print-color-adjust: exact; print-color-adjust: exact;
+}
+.sheet a { text-decoration: none; color: #181715 }
+.sheet .sheet-mark { width: 3.8cqw; height: auto; flex: none }
+.sheet-bar, .sheet-bar span:first-child, .sheet-credit, .slip-top, .poster-type {
+  display: flex; align-items: center; justify-content: space-between; gap: 1.5cqw;
+}
+.sheet-bar { padding-bottom: 2cqw; border-bottom: .28cqw solid; font-size: 2.85cqw; font-weight: 690; letter-spacing: -.035em }
+.sheet-bar span:last-child, .sheet-label, .sheet h4 span {
+  font: 500 2.12cqw/1.25 var(--mono); letter-spacing: .055em; text-transform: uppercase;
+}
+.sheet-label, .sheet h4 span { color: var(--print-accent) }
+.sheet-credit { padding-top: 1.2cqw; border-top: .18cqw solid #5b5852 }
+.sheet-credit a { font-size: 2.62cqw; font-weight: 660 }
+.sheet-credit p { margin-top: .48cqw; font-size: 2.1cqw }
+.sheet-credit img { width: 12.65cqw; height: 12.65cqw; margin-right: -1.3cqw }
+.sheet-care { border-top: .2cqw solid; padding-top: 2.15cqw; font-size: 2.43cqw; line-height: 1.35 }
+.sheet-care strong { color: #714615; font-weight: 740 }
+.sheet h4 { margin: 0 }
+.sheet h4:not(.sheet-label) { font-weight: 690; line-height: 1.13; font-size: 3.65cqw; margin-bottom: .8cqw; letter-spacing: -.04em }
+.sheet h4 span { margin-left: 1.15cqw; letter-spacing: .02em; white-space: nowrap }
+.sheet h3 { line-height: 1.01; letter-spacing: -.06em; font-weight: 600 }
+.poster-type { position: relative; margin-top: 1cqw }
+.poster-type h3 { font-size: 9.55cqw; letter-spacing: -.065em; line-height: .96 }
+.poster-type h3 span { color: var(--print-accent) }
+.paper-bird { width: 23.5cqw; flex: none }
+.poster-line { font-size: 5.7cqw; letter-spacing: -.05em; font-weight: 560; line-height: 1.15 }
+.poster-line em, .sheet h3 em { color: var(--print-accent); letter-spacing: -.04em }
+.print-meaning { font-size: 3.48cqw; line-height: 1.26 }
+.poster-action { border-left: .8cqw solid var(--print-accent); padding-left: 2.6cqw }
+.poster-action p { font-size: 4.04cqw; line-height: 1.23; font-weight: 570; margin-top: 1.3cqw; letter-spacing: -.03em }
+.clinic h3 { font-size: 9.95cqw; line-height: 1.04; text-wrap: balance }
+.clinic .notice-copy { font-size: 3.77cqw; line-height: 1.27; letter-spacing: -.03em }
+.clinic .notice-step { font-size: 3.05cqw; padding-left: 3.05cqw; border-left: .68cqw solid var(--print-accent) }
+.clinic .notice-step h4 { font-size: 4.23cqw }
+.sheet.slips {
+  display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr;
+  padding: 0; margin: 0; font-size: 1.77cqw; line-height: 1.28;
+}
+.slip { padding: 4.9cqw 4.8cqw; display: flex; flex-direction: column; justify-content: space-between; min-width: 0 }
+.slip:nth-child(odd) { border-right: .16cqw dashed #5c5751 }
+.slip:nth-child(-n+2) { border-bottom: .16cqw dashed #5c5751 }
+.slip-top { justify-content: flex-start; gap: .8cqw; font-weight: 650; font-size: 1.93cqw }
+.slip-top .sheet-mark { width: 2.55cqw }
+.slip h3 { font-size: 3.05cqw; margin-top: .6cqw; letter-spacing: -.045em }
+.slips .slip h4 { font-size: 2.04cqw; line-height: 1.18; margin: 1.1cqw 0 0; letter-spacing: -.02em }
+.write-lines i, .check-line i { display: block; height: 4.4cqw; border-bottom: .13cqw solid #77736d }
+.slip .write-lines i { height: 3.68cqw }
+.slip-care { margin-top: 1.45cqw; font-size: 1.76cqw; font-weight: 610; line-height: 1.25 }
+.slip-address { font-size: 1.56cqw; border-top: .16cqw solid; padding-top: .84cqw }
+.slip-address a { font-size: 1.66cqw; font-weight: 600 }
+.activity-heading h3 { font-size: 6.9cqw; margin-top: 1.1cqw }
+.example-worry { padding-left: 2.35cqw; border-left: .55cqw solid var(--print-accent) }
+.example-worry blockquote { text-wrap: balance; font: 400 3.53cqw/1.09 var(--serif); letter-spacing: -.023em; margin-block: 1.2cqw .8cqw }
+.example-worry > p:last-child { font-size: 2.39cqw }
+.write-step h4, .teach-step h4 { display: flex; align-items: baseline; gap: 1cqw }
+.check-line { display: flex; align-items: flex-end; gap: 1.3cqw; font-size: 2.4cqw }
+.check-line i { flex: 1 }
+.teach-step { display: grid; grid-template-columns: 19cqw 1fr; gap: 3cqw; border-top: .14cqw solid #999; padding-top: 2cqw }
+.teach-step h4 { flex-direction: column }
+.teach-step h4 span { margin: 0 }
+.read-end .sheet-care { border: 0; padding-top: 1.1cqw }
+@page { size: A4 portrait; margin: 0 }
+@media print {
+  :root, body { margin: 0; padding: 0; font-size: 12pt }
+  .print-options, .preview-label { display: none !important }
+  .print-kit, #preview-pane, .preview-window, #sheets {
+    display: block; width: 210mm; margin: 0; padding: 0;
+    min-width: 0; max-width: none; max-height: none; min-height: 0; overflow: visible; box-shadow: none;
+  }
+  .sheet { break-inside: avoid; page-break-inside: avoid }
+  .print-all .sheet + .sheet { break-before: page; page-break-before: always }
+  .print-kit:not(.print-all) .sheet:not(.current) { display: none }
+}

@@ -1,0 +1,115 @@
+.note-page { container: notebook / inline-size; min-height: 72svh; padding-bottom: 4.5rem }
+.note-tools, .note-tools p, .note-tools > div { display: flex; align-items: center; gap: .55em }
+.note-tools { justify-content: space-between; border-bottom: 1px solid var(--rule); padding-block: .8rem; font-size: .96rem }
+.note-tools p { color: var(--sub) }
+.note-tools > div { gap: 1.6em; flex: none }
+#care-today { color: var(--rust) }
+.notebook {
+  display: grid; grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr);
+  gap: 7%; align-items: start; padding-top: clamp(3rem, 6vw, 6rem);
+}
+.note-title .eyeline { color: var(--rust) }
+.note-title .tool-title { text-wrap: balance; max-width: 11ch; font-size: clamp(3rem, 5.08vw, 5.125rem); line-height: 1.02 }
+.note-title p { max-width: 32ch; font-size: clamp(1.12rem, 1.5vw, 1.4rem); line-height: 1.48 }
+.note-page .small-note { margin-top: 1.45rem; font-size: 1rem; color: var(--sub); line-height: 1.45 }
+.paper-panel, .note-page dialog {
+  background: #0d252ed9; backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); padding: clamp(1.65rem, 3.6vw, 4rem); color: var(--ink);
+  border: 1px solid var(--rule); border-radius: 1.4rem;
+  box-shadow: 0 1.2rem 3rem #01040521;
+}
+.paper-panel .eyeline { color: var(--rust); margin-bottom: 1.25rem }
+.paper-panel :is(h1, h2), .note-page dialog h2 {
+  font-size: clamp(1.9rem, 2.8vw, 2.8rem); line-height: 1.08; letter-spacing: -.045em;
+  margin-bottom: .5em; text-wrap: pretty;
+}
+.care-list, .note-page dialog p { font-size: clamp(1.06rem, 1.3vw, 1.25rem); line-height: 1.55; color: #f0f5f6 }
+.care-list > p + p, .note-page dialog p + p { margin-top: 1rem }
+.care-list a { font-weight: 680; color: var(--rust) }
+.care-list { margin-bottom: 2rem }
+.step-track { display: flex; gap: .35rem; margin-bottom: 1.75rem }
+.step-track i { flex: 1; height: .25rem; background: #ffffff3d; border-radius: 1rem }
+.step-track .filled { background: var(--accent) }
+#hint { margin-bottom: 1rem; font-size: 1.03rem; color: var(--sub) }
+.note-page textarea, .note-page select {
+  width: 100%; max-width: 100%; display: block; padding: .8em 1em; border-radius: .4rem;
+  border: 1px solid #8da5ab; background: #06181e; font: 450 1.13rem/1.52 var(--sans); resize: vertical;
+  color: var(--ink); min-height: 3rem; margin-bottom: .5rem;
+}
+.note-page textarea { min-height: 7.5rem }
+.note-page textarea[aria-invalid="true"] { border-color: var(--rust) }
+.entry-meta { display: flex; justify-content: space-between; gap: .5rem; font-size: .93rem }
+#count { font: 500 .84rem/1.5 var(--mono); color: var(--sub); margin-left: auto; white-space: nowrap }
+#required { color: var(--rust) }
+.step-controls { justify-content: space-between; margin-top: 1.8rem }
+.note-sheet dt { font-weight: 680; color: var(--sub); font-size: .95rem; margin-top: 1rem }
+.note-sheet dd { font-size: 1.15rem; padding-block: .3rem 1rem; border-bottom: 1px solid var(--rule) }
+.edit-all { margin-top: 1rem }
+.note-page:has(#complete:not([hidden])) .notebook { padding-top: 2.8rem }
+.note-page:has(#complete:not([hidden])) .note-title { display: none }
+.note-page:has(#complete:not([hidden])) .notebook { display: block; max-width: 52rem; margin-inline: auto }
+#note-actions { max-width: 56rem; margin: 2.6rem auto 0; text-align: center }
+#note-actions .actions { justify-content: center }
+.closing { font-size: clamp(1.3rem, 2vw, 1.8rem); letter-spacing: -.035em; max-width: 46ch; margin: 2.25rem auto 0; line-height: 1.35 }
+.live-status:not(:empty) { margin: 1.25rem auto 0; text-align: center; font-weight: 560 }
+.note-page dialog { background-color: var(--sheet); max-width: min(36rem, 100% - 2rem); max-height: 90svh; padding: clamp(1.4rem, 3vw, 2.5rem); overflow-y: auto }
+.note-page dialog::backdrop { background: #01090dbe }
+.note-page dialog .actions { margin-top: 1.6rem }
+.note-page dialog .clean { margin-top: 1rem }
+.note-page dialog label { display: block; margin: 1.2rem 0 .45rem; font-weight: 650 }
+.note-page dialog textarea { margin-block: 1rem }
+#sharing-status:not(:empty) { margin-top: 1rem }
+@container notebook (max-width: 53rem) {
+  .notebook { gap: 4%; grid-template-columns: minmax(0, .7fr) minmax(0, 1.3fr) }
+  .note-tools > div { gap: 1.1em }
+  .note-tools { font-size: .91rem }
+}
+@container notebook (max-width: 43rem) {
+  .note-tools { flex-wrap: wrap; align-items: start; gap: .25rem; padding: 1rem 0 .4rem }
+  .note-tools p { align-items: start }
+  .note-tools p .icon { margin-top: .15em }
+  .note-tools > div { flex: 1 1 100%; flex-wrap: wrap; justify-content: space-between; gap: .2rem .8rem }
+  .notebook { display: block; padding-top: 1.75rem }
+  .note-title { margin-bottom: 1.65rem }
+  .note-title .tool-title { max-width: none; font-size: clamp(2.15rem, 8.4vw, 3.55rem); margin: 0 0 .32em }
+  .note-title p { max-width: none; font-size: 1.03rem }
+  .note-title .eyeline { display: none }
+  .note-page .small-note { font-size: .94rem; margin-top: .7rem }
+  .paper-panel { padding: clamp(1.2rem, 5vw, 2rem) }
+  .paper-panel .eyeline { margin-bottom: .85rem }
+  .paper-panel :is(h1, h2) { font-size: 1.72rem }
+  .care-list { margin-bottom: 1.4rem }
+  .step-controls { gap: .6rem }
+  .step-controls .btn, #note-actions .btn { padding-inline: 1.04em; font-size: .98rem }
+  .note-page:has(#question:not([hidden])) .note-title p { display: none }
+  .note-page:has(#complete:not([hidden])) .notebook { padding-top: 1.8rem }
+}
+@media screen and (min-height: 38rem) {
+  .note-page.pin .note-tools {
+    position: sticky; top: var(--mast-height, var(--header)); background: #031117eb; z-index: 2;
+    backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+    margin-inline: calc(-1 * var(--edge)); padding-inline: var(--edge);
+  }
+  .note-page.pin .paper-panel :is(button, a, [tabindex], textarea) { scroll-margin-top: var(--toolbar-height) }
+}
+@container notebook (max-width: 19rem) {
+  .paper-panel { border-radius: .72rem; padding-inline: .55rem; padding-block: 1rem }
+  .note-title .tool-title { font-size: 1.5rem }
+  .paper-panel :is(h1,h2) { font-size: 1.28rem; line-height: 1.15 }
+  .note-tools p { font-size: .85rem }
+  .paper-panel .btn, #note-actions .btn { padding-inline: .74em; font-size: .88rem }
+  .note-page textarea, .note-page select { padding: .5em }
+  .note-page dialog { padding: .9rem; max-width: 96vw }
+  .note-page dialog h2 { font-size: 1.35rem }
+  .note-page dialog :is(.btn, .clean) { padding-inline: .7em; font-size: .88rem }
+}
+@page { size: A4; margin: 16mm }
+@media print {
+  .note-title, .note-tools, #question, #safety, #note-actions, .live-status, dialog, .note-sheet .eyeline, .edit-all { display: none !important }
+  .note-page, .note-page .notebook, .note-page .notebook .paper-panel {
+    display: block; margin: 0; padding: 0 !important; border: 0; background: white; box-shadow: none; max-width: 100%; min-height: auto;
+  }
+  .note-page .paper-panel { color: #151515; backdrop-filter: none }
+  .note-sheet h1 { font-size: 22pt; margin-bottom: 10mm }
+  .note-sheet dt { font-size: 11pt; color: black; margin-top: 5mm }
+  .note-sheet dd { font: 450 11pt/1.38 var(--sans); padding: 1mm 0 4mm; border-color: #555; overflow-wrap: anywhere }
+}

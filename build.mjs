@@ -89,3 +89,10 @@ for (const path of manifest.sort()) {
 writeFileSync(out + '/sw.js', worker.replace('/* version */', JSON.stringify(version.digest('hex').slice(0, 16)))
   .replace('/* files */', JSON.stringify(manifest, null, 2)))
 console.log(`Built ${pages.length} pages in ${out}/ for ${site}`)
+
+// GitHub Pages publishes main at /, while Vercel uses docs.
+if (!preview) {
+  for (const name of readdirSync(out)) {
+    if (name !== 'CNAME') cpSync(out + '/' + name, name, { recursive: true })
+  }
+}

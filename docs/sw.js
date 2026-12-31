@@ -1,5 +1,5 @@
 // Cache only public resources and clean, query-free site routes.
-const VERSION = "641c6007e78286c3"
+const VERSION = "5ad9bdfd3225665a"
 const FILES = [
   "",
   "assets/art/air-sm.webp",

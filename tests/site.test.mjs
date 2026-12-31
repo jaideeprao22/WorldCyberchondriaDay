@@ -11,19 +11,16 @@ const routes = ['', 'note/', 'class/', 'print/', 'practice/', 'privacy/']
 const pages = new Map(routes.map(route => [route, text(route + 'index.html')]))
 const home = pages.get('')
 
-test('the launch screen precedes the inert site on every public page', () => {
+test('every public route renders immediately with the declaration on its own schedule', () => {
   const script = text('assets/open.js')
-  assert.ok(script.includes('2026-12-31T00:00:00+05:30'))
+  assert.doesNotMatch(script, /canOpen|const opening/)
   assert.ok(script.includes('2026-12-31T12:00:00+05:30'))
   assert.ok(script.includes('10.5281/zenodo.25775018'))
   for (const html of pages.values()) {
     assert.doesNotMatch(html, /<html[^>]+data-preview|\{\{/)
-    const cover = html.split('<template id="site">')[0].split('<body')[1]
-    assert.match(cover, /Opens on 31 December 2026/)
-    assert.match(cover, /Dr\. Jaideep Rao M\./)
-    assert.doesNotMatch(cover, /<a |<button|<input|<textarea/)
-    assert.match(html, /<template id="site">/)
-    assert.match(html, /<meta name="robots" content="noindex,nofollow">/)
+    assert.doesNotMatch(html, /<template|Opens on 31 December|noindex/)
+    assert.match(html, /<main /)
+    assert.match(html, /class="site-header"/)
     if (html === home) {
       assert.match(html, /connect-src 'self'; media-src 'self' blob:/)
     } else {

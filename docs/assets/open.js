@@ -1,18 +1,8 @@
-// The civil times are in India, independent of the visitor's time zone.
+// The declaration link goes live at noon in India.
 (() => {
-  const opening = Date.parse('2026-12-31T00:00:00+05:30')
   const publication = Date.parse('2026-12-31T12:00:00+05:30')
-  const html = document.documentElement
-  const preview = html.hasAttribute('data-preview')
-  const robots = document.createElement('meta')
-  robots.name = 'robots'
-  document.head.append(robots)
   const worker = new URL('../sw.js', document.currentScript.src)
-  const canOpen = () => preview || Date.now() >= opening
-  if (canOpen()) html.classList.add('open')
-  if (preview || !canOpen()) robots.content = 'noindex,nofollow,noarchive'
   let reminder
-  let mounted = false
 
   function showDeclaration() {
     const doi = 'https://doi.org/10.5281/zenodo.25775018'
@@ -50,12 +40,6 @@
   }
 
   function mount() {
-    const template = document.getElementById('site')
-    document.getElementById('opening').replaceWith(template.content)
-    template.remove()
-    html.classList.add('open')
-    if (!preview) robots.content = 'index,follow'
-    mounted = true
     setupNav()
     document.dispatchEvent(new Event('site-open'))
     if (location.hash) {
@@ -74,16 +58,15 @@
 
   function syncClock() {
     clearTimeout(reminder)
-    if (!mounted && canOpen()) mount()
     if (Date.now() >= publication) {
       showDeclaration()
       return
     }
-    const next = mounted ? publication : opening
     // Re-evaluate promptly after a system clock change or sleep.
-    reminder = setTimeout(syncClock, Math.max(1, Math.min(next - Date.now(), 60000)))
+    reminder = setTimeout(syncClock, Math.max(1, Math.min(publication - Date.now(), 60000)))
   }
   document.addEventListener('DOMContentLoaded', () => {
+    mount()
     syncClock()
     window.addEventListener('pageshow', syncClock)
     document.addEventListener('visibilitychange', syncClock)

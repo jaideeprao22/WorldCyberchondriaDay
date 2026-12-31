@@ -1,6 +1,6 @@
 import { tsImport } from 'tsx/esm/api'
 import { readFileSync } from 'node:fs'
-const { renderOpening, renderHome, renderHeader, renderFooter } = await tsImport('./Story.tsx', import.meta.url)
+const { renderHome, renderHeader, renderFooter } = await tsImport('./Story.tsx', import.meta.url)
 const title = 'World Cyberchondria Day'
 const favicon = readFileSync(new URL('../docs/assets/mark.svg', import.meta.url)).toString('base64')
 
@@ -15,7 +15,7 @@ export function layout({ page, root, site, content, preview, has }) {
   <link rel="preload" as="image" type="image/webp" media="(max-width: 47.5rem)" href="./assets/art/question-sm.webp" fetchpriority="high">
   <link rel="preload" as="image" type="image/webp" media="not all and (max-width: 47.5rem)" href="./assets/art/question.webp" fetchpriority="high">`
   return `<!doctype html>
-<html lang="en"${preview ? ' data-preview' : ''}>
+<html lang="en" class="open"${preview ? ' data-preview' : ''}>
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -25,7 +25,7 @@ export function layout({ page, root, site, content, preview, has }) {
   <meta name="author" content="Dr. Jaideep Rao M.">
   <meta name="description" content="${page.description}">
   <meta name="theme-color" content="#031116">
-  <noscript><meta name="robots" content="noindex,nofollow"></noscript>
+  ${preview ? '<meta name="robots" content="noindex,nofollow,noarchive">' : ''}
   <link rel="canonical" href="${canonical}">
   <meta property="og:type" content="website">
   <meta property="og:title" content="${pageTitle}">
@@ -43,14 +43,11 @@ export function layout({ page, root, site, content, preview, has }) {
   ${has('js') ? `<script defer src="${root}assets/${page.key}.js"></script>` : ''}
 </head>
 <body class="page-${page.key}">
-  ${renderOpening()}
-  <template id="site">
     <a class="skip" href="#main">Skip to main content</a>
     <div id="top"></div>
     ${renderHeader(page.key, root)}
     ${body}
     ${renderFooter(root)}
-  </template>
 </body>
 </html>
 `

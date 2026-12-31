@@ -8,15 +8,11 @@ The site is prebuilt in [docs](docs). It includes the illustrated home page, a p
 
 1. Open **Settings → Pages** for this repository.
 2. In **Build and deployment**, choose **Deploy from a branch**.
-3. Choose **main** and **/docs**, then click **Save**.
+3. Choose **main** and **/ (root)**, then click **Save**.
 
 GitHub Pages can serve the committed files directly. The included Vercel settings use the same directory. Neither host needs application secrets or a database.
 
-## Opening times
-
-On 31 December 2026 in India, the full site opens at midnight and the founding declaration links appear at noon. These times are implemented in [open.js](docs/assets/open.js). The declaration must also be published separately on Zenodo.
-
-The browser uses its device clock with the Indian time offset. Before launch it displays the cover and requests no indexing. A static launch screen cannot keep files in a public repository confidential. JavaScript is needed to reveal the full site and run the activities.
+The production build mirrors the public files from `docs` to the root for GitHub Pages. Leave the root CNAME in place. The homepage opens immediately. The founding declaration links appear on 31 December 2026 at noon in India.
 
 ## Updating the site
 
@@ -31,8 +27,8 @@ npm test
 
 - Edit [Story.tsx](src/Story.tsx) and [home.css](src/home.css) for the home page. The scroll position is mapped to the film in [flow.ts](src/flow.ts) and [player.ts](src/player.ts).
 - The other pages use the HTML templates in [src](src). The A4 sheets are in [sheets.mjs](src/sheets.mjs). Shared styling, activity scripts, fonts and artwork live in [docs/assets](docs/assets).
-- To change the official address, update only `address` in [site.json](site.json). Run the build and checks above, then commit the source and rebuilt `docs` together. The sitemap, canonical links, sharing image URLs, printed addresses and QR codes update together. Configure the domain at the host and DNS provider too.
-- To inspect the full site locally before launch, run `npm run preview:build` and serve the ignored `.preview` directory on localhost. Publish only `docs`.
+- To change the official address, update only `address` in [site.json](site.json). Run the build and checks above, then commit the source, rebuilt `docs` and root outputs together. The sitemap, canonical links, sharing image URLs, printed addresses and QR codes update together. Configure the domain at the host and DNS provider too.
+- To inspect the full site locally before launch, run `npm run preview:build` and serve the ignored `.preview` directory on localhost. Keep the preview private.
 
 React and Tailwind run during the build. The browser receives static HTML, CSS and JavaScript, with locally served images and fonts. The home page scrolls through one silent 3D film. The same strands form a question mark, unwind into loops and gather around the gold centre of the WCD emblem. The transformation finishes within the first three screen heights of scrolling. Scrolling back through that distance retraces the motion. The film stays paused when scrolling stops. The motion control and the system reduced-motion preference let visitors turn off the effect.
 
