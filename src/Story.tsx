@@ -264,7 +264,7 @@ function Founder() {
     <p>In January 2026, my colleagues and I asked 100 medical students in Telangana how they search for health information. We asked the same students again in April. Both times, the students who searched more often had higher cyberchondria scores <Citation n={6}/>.</p>
     <p>This year Dr. Lalitha and I also completed a study, "Cyberchondria screening with a quantum computer: results of a pre-registered open study of 4,139 people in three countries" <Citation n={7}/>. Among 657 medical students in Peru, it found 60 of the 74 with high scores. A high score is a good reason to talk to a doctor.</p>
     <a className="btn outline" href="https://doi.org/10.5281/zenodo.25820142" target="_blank" rel="noopener noreferrer">Read the quantum study <ArrowUpRight aria-hidden="true" size={17}/></a>
-    <p>This was India’s first longitudinal study of cyberchondria, one that follows the same people over time.</p>
+    <p>Our study of the 100 students was India’s first longitudinal study of cyberchondria, one that follows the same people over time.</p>
     <p>In January, 81 of the 100 were already using AI tools for health information <Citation n={8}/>. They are training to be doctors. Families at home read the same pages and ask the same chatbots. I started this day for them.</p>
     <div className="signature">
       <p><strong>Dr. Jaideep Rao M.</strong>, MBBS, MD Community Medicine<br/>Founder, World Cyberchondria Day<br/>Director, Clinoble Innovations<br/>Assistant Professor, Community Medicine, MNR Medical College &amp; Hospital, Sangareddy, Telangana, India</p>
